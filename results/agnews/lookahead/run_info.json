@@ -1,0 +1,8 @@
+{
+  "dataset": "agnews",
+  "invalid_can_form_consensus": false,
+  "num_pipelines": 589825,
+  "seconds_context": 3.2,
+  "seconds_total": 14.8,
+  "numba_threads": 12
+}

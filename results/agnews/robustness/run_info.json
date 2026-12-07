@@ -1,0 +1,78 @@
+{
+  "dataset": "agnews",
+  "num_orders": 200,
+  "variants": [
+    "certified_empirical_m1=250",
+    "certified_empirical_m1=500",
+    "certified_empirical_m1=1000",
+    "certified_bounds_m1=1000",
+    "fixed_etc_m=1000",
+    "fixed_etc_m=3956"
+  ],
+  "grids": {
+    "certified_empirical_m1=250": [
+      250,
+      300,
+      360,
+      432,
+      519,
+      623,
+      748,
+      898,
+      1078,
+      1294,
+      1553,
+      1864,
+      2237,
+      2685,
+      3222,
+      3867,
+      3985
+    ],
+    "certified_empirical_m1=500": [
+      500,
+      600,
+      720,
+      864,
+      1037,
+      1245,
+      1494,
+      1793,
+      2152,
+      2583,
+      3100,
+      3720,
+      3971
+    ],
+    "certified_empirical_m1=1000": [
+      1000,
+      1200,
+      1440,
+      1728,
+      2074,
+      2489,
+      2987,
+      3585,
+      3956
+    ],
+    "certified_bounds_m1=1000": [
+      1000,
+      1200,
+      1440,
+      1728,
+      2074,
+      2489,
+      2987,
+      3585,
+      3956
+    ],
+    "fixed_etc_m=1000": [
+      1000
+    ],
+    "fixed_etc_m=3956": [
+      3956
+    ]
+  },
+  "C_all_bound": 0.0229450974999995,
+  "seconds": 1849.5
+}

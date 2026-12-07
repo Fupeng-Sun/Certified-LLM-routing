@@ -1,0 +1,2 @@
+benchmark_model,benchmark_total_cost,benchmark_accuracy_percent,plurality_accuracy_percent,plurality_agreement_percent,n_real_donor_pool,embed_cache,sweep_seconds,total_seconds
+gpt-4-turbo,166.52902500000002,85.65,85.358,90.31,10000,minilm_headlines.npy,145.76562690734863,150.87272810935974

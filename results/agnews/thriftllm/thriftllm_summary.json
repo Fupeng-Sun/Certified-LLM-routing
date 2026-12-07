@@ -1,0 +1,28 @@
+{
+  "T": 50000,
+  "num_models": 18,
+  "benchmark": "Meta-Llama-3.1-405B-Instruct-Turbo",
+  "full_observation_cost_per_query": 0.017715404885899753,
+  "benchmark_cost_per_query": 0.002992451899999999,
+  "auxiliary_cost_per_query": 0.014722952985899755,
+  "first_block_full_observation_cost_per_query": 0.017716529197499744,
+  "first_block_benchmark_cost_per_query": 0.0029920899999999933,
+  "benchmark_total_cost": 149.62259499999996,
+  "benchmark_accuracy_percent": 90.034,
+  "budgets": [
+    2.20007025e-05,
+    4.060101556903459e-05,
+    7.49268104160305e-05,
+    0.00013827306633682976,
+    0.00025517489357986526,
+    0.00047091040965909376,
+    0.0008690377443260884,
+    0.001603758561230588,
+    0.002959643052920496,
+    0.005461848941887655,
+    0.010079524229978369,
+    0.01860117513019474
+  ],
+  "seconds_thriftllm_grid": 23.069740056991577,
+  "seconds_all_pipelines": 26.71953320503235
+}

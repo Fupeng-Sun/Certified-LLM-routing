@@ -1,0 +1,2 @@
+benchmark_model,benchmark_total_cost,benchmark_accuracy_percent,plurality_accuracy_percent,plurality_agreement_percent,n_real_donor_pool,embed_cache,sweep_seconds,total_seconds
+gpt-5,602.04373875,87.304,86.18400000000001,92.386,3000,minilm_mmlupro.npy,202.98927307128906,205.2485990524292

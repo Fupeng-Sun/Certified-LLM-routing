@@ -1,0 +1,39 @@
+dataset,model,cv_auc
+real questions,claude-sonnet-4,0.6006309649000972
+real questions,deepseek-r1-0528,0.6476285436031797
+real questions,deepseek-v3-0324,0.5756960631960631
+real questions,deepseek-v3.1-terminus,0.6255861692528902
+real questions,gemini-2.5-flash,0.6182745350799037
+real questions,gemini-2.5-pro,0.6183241335625735
+real questions,gemma-3-4b-it,0.6467533953477729
+real questions,glm-4.6,0.6550836664345251
+real questions,gpt-5,0.617265257418355
+real questions,gpt-5-chat,0.6078103960943962
+real questions,intern-s1,0.6165094840300827
+real questions,kimi-k2-0905,0.6001399460452799
+real questions,llama-3.2-3b-instruct,0.6232500388018004
+real questions,ministral-3-8b-instruct,0.6410956405242774
+real questions,phi-4-mini-instruct,0.48986864648772127
+real questions,qwen3-235b-a22b-2507,0.6348194169352525
+real questions,qwen3-235b-a22b-thinking-2507,0.6022213050051688
+real questions,qwen3-4b,0.7010264892606302
+real questions,qwen3-8b,0.6848885965598056
+synthetic (matched donors),claude-sonnet-4,0.689716
+synthetic (matched donors),deepseek-r1-0528,0.683931644695703
+synthetic (matched donors),deepseek-v3-0324,0.6134330145346153
+synthetic (matched donors),deepseek-v3.1-terminus,0.6592036039487046
+synthetic (matched donors),gemini-2.5-flash,0.6734073726143481
+synthetic (matched donors),gemini-2.5-pro,0.6598310363434232
+synthetic (matched donors),gemma-3-4b-it,0.5642341964922609
+synthetic (matched donors),glm-4.6,0.6999074601393372
+synthetic (matched donors),gpt-5,0.6718023652167397
+synthetic (matched donors),gpt-5-chat,0.6765937715197101
+synthetic (matched donors),intern-s1,0.6577243352395099
+synthetic (matched donors),kimi-k2-0905,0.630476663894614
+synthetic (matched donors),llama-3.2-3b-instruct,0.5577326016717583
+synthetic (matched donors),ministral-3-8b-instruct,0.6292357345364386
+synthetic (matched donors),phi-4-mini-instruct,0.501064049409098
+synthetic (matched donors),qwen3-235b-a22b-2507,0.6714889317298592
+synthetic (matched donors),qwen3-235b-a22b-thinking-2507,0.6487606332506534
+synthetic (matched donors),qwen3-4b,0.6348237944674151
+synthetic (matched donors),qwen3-8b,0.6247159079065072

@@ -1,0 +1,16 @@
+# Python 3.9 (the versions with which the results of the paper were produced)
+numpy==2.0.2
+pandas==2.3.3
+scipy==1.13.1
+scikit-learn==1.6.1
+numba==0.60.0
+llvmlite==0.43.0
+matplotlib==3.9.4
+jupyter==1.1.1
+nbformat==5.10.4
+nbconvert==7.17.1
+ipykernel==6.31.0
+# Only needed to recompute the sentence embeddings in data/cache/ (CaMVo's context):
+sentence-transformers==5.1.2
+transformers==4.57.6
+torch==2.8.0

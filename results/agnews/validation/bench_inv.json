@@ -1,0 +1,10 @@
+{
+ "model": "Meta-Llama-3.1-405B-Instruct-Turbo",
+ "idx": 1,
+ "acc_real": 90.17105263157895,
+ "acc_syn": 90.034,
+ "mean_cost_real": 0.0029923980263157892,
+ "mean_cost_syn": 0.002992451899999999,
+ "n_real": 7600,
+ "n_syn": 50000
+}

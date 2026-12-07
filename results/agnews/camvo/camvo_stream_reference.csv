@@ -1,0 +1,2 @@
+benchmark_model,benchmark_total_cost,benchmark_accuracy_percent,plurality_accuracy_percent,plurality_agreement_percent,n_real_donor_pool,embed_cache,sweep_seconds,total_seconds
+Meta-Llama-3.1-405B-Instruct-Turbo,149.622595,90.034,89.42,97.068,7600,minilm_agnews.npy,134.3662691116333,137.9033977985382

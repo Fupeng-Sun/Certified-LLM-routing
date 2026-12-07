@@ -1,0 +1,35 @@
+{
+ "T_real": 7600,
+ "labels": 4,
+ "benchmark": "Meta-Llama-3.1-405B-Instruct-Turbo",
+ "benchmark_accuracy_pct": 90.17105263157895,
+ "solved_by_all_pct": 26.171052631578945,
+ "missed_by_all_pct": 2.302631578947368,
+ "invalid_share_pct": 4.139619883040935,
+ "loglik_first": -50498.53279881993,
+ "loglik_last": -32472.039357038408,
+ "tau_family": {
+  "Anthropic": 0.3740762321299962,
+  "Gemini": 0.37471900551043613,
+  "J1": 2.5597320289221637,
+  "Jamba": 0.7719736432338481,
+  "Meta": 0.5588026493941602,
+  "OpenAI": 0.9704153826780778
+ },
+ "omega_min": 0.7297476130423926,
+ "omega_max": 0.9900968767010647,
+ "models_with_invalid_state": 12,
+ "tau_inv": 0.0,
+ "free_parameters": 503,
+ "delta_hat_min": -3.0106919545142943,
+ "delta_hat_max": 4.329531352025126,
+ "TV_ncorrect": 0.02079789473684209,
+ "TV_ncorrect_fixed_t": 0.04791052631578949,
+ "timing": {
+  "fit_s": 26.851568937301636,
+  "generate_syn_csv_noinv_s": 2.134608030319214,
+  "generate_syn_csv_s": 2.1736581325531006,
+  "nu_sweep_s": 87.22774386405945,
+  "total_s": 134.30462408065796
+ }
+}

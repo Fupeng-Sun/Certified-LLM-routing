@@ -1,0 +1,624 @@
+{
+  "sec3.2_phi_large_range": {
+    "where": "Section 3.2, correlations among the large models",
+    "value": {
+      "n_models": 13,
+      "n_pairs": 78,
+      "min": 0.4631,
+      "median": 0.5789,
+      "max": 0.678
+    }
+  },
+  "sec3.3_indep_frontier_vs_benchmark": {
+    "where": "Section 3.3, independence frontier at realized accuracy",
+    "value": {
+      "pipelines": 56,
+      "best_correct": 2623,
+      "benchmark_correct": 2621,
+      "difference": 2,
+      "questions": 3000
+    }
+  },
+  "sec3.4_bare_majorities_85_89": {
+    "where": "Section 3.4, bare majorities with accuracy in [85%, 89%]",
+    "value": {
+      "bare_majorities": 262125,
+      "share_percent": 99.524
+    }
+  },
+  "sec6.3_overhead_mmlupro": {
+    "where": "Section 6.3, exploration overhead on MMLU-Pro",
+    "value": {
+      "stop_at_1000": {
+        "min": 89.85,
+        "max": 101.03,
+        "runs": 12
+      },
+      "m_tau_at_least_3585": {
+        "max": 391.8,
+        "m_tau_of_max": 3995,
+        "runs": 4
+      },
+      "max_overall": 391.8
+    }
+  },
+  "sec6.3_overhead_headlines_loose": {
+    "where": "Section 6.3, overhead on the headlines for alpha <= 0.74",
+    "value": {
+      "overhead_max": 8.941,
+      "total_max": 10.598,
+      "share": 0.844
+    }
+  },
+  "sec6.3_deployed_vs_envelope_mmlupro": {
+    "where": "Section 6.3, deployed pipeline vs envelope, MMLU-Pro",
+    "value": {
+      "targets": 30,
+      "on_envelope": 18,
+      "within_2_percent": 19,
+      "ratio_by_alpha": {
+        "0.70": 1.3093,
+        "0.71": 1.0241,
+        "0.72": 1.0241,
+        "0.73": 1.0241,
+        "0.74": 1.0241,
+        "0.75": 1.0241,
+        "0.76": 1.0241,
+        "0.77": 0.7809,
+        "0.78": 1.0,
+        "0.79": 1.0,
+        "0.80": 1.0,
+        "0.81": 1.0,
+        "0.82": 1.2684,
+        "0.83": 1.0,
+        "0.84": 1.0,
+        "0.85": 1.0,
+        "0.86": 0.8405,
+        "0.87": 1.1026,
+        "0.88": 1.1026,
+        "0.89": 1.0,
+        "0.90": 1.1026,
+        "0.91": 0.9514,
+        "0.92": 0.9676,
+        "0.93": 1.0,
+        "0.94": 0.9909,
+        "0.95": 1.0013,
+        "0.96": 1.0,
+        "0.97": 1.0,
+        "0.98": 1.0,
+        "0.99": 1.0
+      }
+    }
+  },
+  "sec6.3_camvo_vs_envelope_mmlupro": {
+    "where": "Section 6.3, CaMVo vs envelope, MMLU-Pro",
+    "value": {
+      "below_up_to_agreement": 87.096,
+      "camvo_cost": 29.01,
+      "envelope_cost": 32.51,
+      "ratio_from_90": {
+        "min": 6.503,
+        "max": 26.95,
+        "a_min": 90.0,
+        "a_max": 92.549
+      }
+    }
+  },
+  "sec6.3_deployed_vs_envelope_headlines": {
+    "where": "Section 6.3, deployed pipeline vs envelope, Headlines",
+    "value": {
+      "targets": 30,
+      "on_envelope": 27,
+      "within_2_percent": 28,
+      "ratio_by_alpha": {
+        "0.70": 0.3692,
+        "0.71": 0.3692,
+        "0.72": 0.3692,
+        "0.73": 0.3692,
+        "0.74": 0.3692,
+        "0.75": 1.0,
+        "0.76": 0.8965,
+        "0.77": 1.0,
+        "0.78": 0.683,
+        "0.79": 1.0,
+        "0.80": 0.8965,
+        "0.81": 0.7531,
+        "0.82": 0.7531,
+        "0.83": 1.0,
+        "0.84": 0.8806,
+        "0.85": 0.9302,
+        "0.86": 0.9134,
+        "0.87": 0.8965,
+        "0.88": 0.683,
+        "0.89": 0.9302,
+        "0.90": 1.0,
+        "0.91": 0.8246,
+        "0.92": 1.0,
+        "0.93": 1.0,
+        "0.94": 1.0142,
+        "0.95": 1.0358,
+        "0.96": 1.1724,
+        "0.97": 1.0,
+        "0.98": 1.0,
+        "0.99": 1.0
+      }
+    }
+  },
+  "sec6.3_deployed_vs_envelope_agnews": {
+    "where": "Section 6.3, deployed pipeline vs envelope, AG News",
+    "value": {
+      "targets": 30,
+      "on_envelope": 29,
+      "within_2_percent": 29,
+      "ratio_by_alpha": {
+        "0.70": 0.5103,
+        "0.71": 0.5103,
+        "0.72": 0.5103,
+        "0.73": 0.5103,
+        "0.74": 0.5103,
+        "0.75": 0.5103,
+        "0.76": 0.5103,
+        "0.77": 0.5103,
+        "0.78": 1.0,
+        "0.79": 1.0,
+        "0.80": 1.0,
+        "0.81": 1.0,
+        "0.82": 0.8342,
+        "0.83": 1.0,
+        "0.84": 1.0,
+        "0.85": 1.0,
+        "0.86": 1.0,
+        "0.87": 0.6527,
+        "0.88": 1.0,
+        "0.89": 1.0,
+        "0.90": 1.0,
+        "0.91": 0.9327,
+        "0.92": 1.0,
+        "0.93": 1.0,
+        "0.94": 0.9327,
+        "0.95": 0.8431,
+        "0.96": 1.0767,
+        "0.97": 0.9864,
+        "0.98": 1.0,
+        "0.99": 1.0
+      }
+    }
+  },
+  "sec6.4_min_margin": {
+    "where": "Section 6.4, smallest margin over the target (pipeline deployed)",
+    "value": {
+      "per_stream": {
+        "mmlupro": {
+          "min_margin_pp": 3.802,
+          "alpha": 0.95
+        },
+        "headlines": {
+          "min_margin_pp": 3.122,
+          "alpha": 0.96
+        },
+        "agnews": {
+          "min_margin_pp": 2.668,
+          "alpha": 0.97
+        }
+      },
+      "min_stream": "agnews",
+      "min_pp": 2.668
+    }
+  },
+  "sec6.4_failures": {
+    "where": "Section 6.4, certified runs below their target",
+    "value": {
+      "failures": {
+        "mmlupro": 0,
+        "headlines": 0,
+        "agnews": 0
+      },
+      "runs": {
+        "mmlupro": 6000,
+        "headlines": 6000,
+        "agnews": 6000
+      }
+    }
+  },
+  "sec6.4_safety_bound": {
+    "where": "Section 6.4, bound 2 delta / (7 + 3 R_bar) of thm:safety",
+    "value": {
+      "mmlupro": {
+        "r_bar": 24.0,
+        "delta": 0.05,
+        "bound_percent": 0.1266
+      },
+      "headlines": {
+        "r_bar": 24.0,
+        "delta": 0.05,
+        "bound_percent": 0.1266
+      },
+      "agnews": {
+        "r_bar": 24.0,
+        "delta": 0.05,
+        "bound_percent": 0.1266
+      }
+    }
+  },
+  "sec6.4_cost_spread": {
+    "where": "Section 6.4, median over targets of (q90 - q10) / median of total cost",
+    "value": {
+      "mmlupro": 13.02,
+      "headlines": 14.26,
+      "agnews": 10.03
+    }
+  },
+  "sec6.4_fixed_m1_benchmark_share": {
+    "where": "Section 6.4, fixed m = 1,000: share of orders deploying the benchmark",
+    "value": {
+      "by_alpha": {
+        "0.70": {
+          "mmlupro": 0.0,
+          "headlines": 0.0,
+          "agnews": 0.0
+        },
+        "0.71": {
+          "mmlupro": 0.0,
+          "headlines": 0.0,
+          "agnews": 0.0
+        },
+        "0.72": {
+          "mmlupro": 0.0,
+          "headlines": 0.0,
+          "agnews": 0.0
+        },
+        "0.73": {
+          "mmlupro": 0.0,
+          "headlines": 0.0,
+          "agnews": 0.0
+        },
+        "0.74": {
+          "mmlupro": 0.0,
+          "headlines": 0.0,
+          "agnews": 0.0
+        },
+        "0.75": {
+          "mmlupro": 0.0,
+          "headlines": 0.0,
+          "agnews": 0.0
+        },
+        "0.76": {
+          "mmlupro": 0.0,
+          "headlines": 0.0,
+          "agnews": 0.0
+        },
+        "0.77": {
+          "mmlupro": 0.0,
+          "headlines": 0.0,
+          "agnews": 0.0
+        },
+        "0.78": {
+          "mmlupro": 0.0,
+          "headlines": 0.0,
+          "agnews": 0.0
+        },
+        "0.79": {
+          "mmlupro": 0.0,
+          "headlines": 0.0,
+          "agnews": 0.0
+        },
+        "0.80": {
+          "mmlupro": 0.0,
+          "headlines": 0.0,
+          "agnews": 0.0
+        },
+        "0.81": {
+          "mmlupro": 0.0,
+          "headlines": 0.0,
+          "agnews": 0.0
+        },
+        "0.82": {
+          "mmlupro": 0.0,
+          "headlines": 0.0,
+          "agnews": 0.0
+        },
+        "0.83": {
+          "mmlupro": 0.0,
+          "headlines": 0.0,
+          "agnews": 0.0
+        },
+        "0.84": {
+          "mmlupro": 0.0,
+          "headlines": 0.0,
+          "agnews": 0.0
+        },
+        "0.85": {
+          "mmlupro": 0.0,
+          "headlines": 0.0,
+          "agnews": 0.0
+        },
+        "0.86": {
+          "mmlupro": 0.0,
+          "headlines": 0.0,
+          "agnews": 0.0
+        },
+        "0.87": {
+          "mmlupro": 0.0,
+          "headlines": 0.125,
+          "agnews": 0.0
+        },
+        "0.88": {
+          "mmlupro": 0.04,
+          "headlines": 0.765,
+          "agnews": 0.0
+        },
+        "0.89": {
+          "mmlupro": 1.0,
+          "headlines": 1.0,
+          "agnews": 1.0
+        },
+        "0.90": {
+          "mmlupro": 1.0,
+          "headlines": 1.0,
+          "agnews": 1.0
+        },
+        "0.91": {
+          "mmlupro": 1.0,
+          "headlines": 1.0,
+          "agnews": 1.0
+        },
+        "0.92": {
+          "mmlupro": 1.0,
+          "headlines": 1.0,
+          "agnews": 1.0
+        },
+        "0.93": {
+          "mmlupro": 1.0,
+          "headlines": 1.0,
+          "agnews": 1.0
+        },
+        "0.94": {
+          "mmlupro": 1.0,
+          "headlines": 1.0,
+          "agnews": 1.0
+        },
+        "0.95": {
+          "mmlupro": 1.0,
+          "headlines": 1.0,
+          "agnews": 1.0
+        },
+        "0.96": {
+          "mmlupro": 1.0,
+          "headlines": 1.0,
+          "agnews": 1.0
+        },
+        "0.97": {
+          "mmlupro": 1.0,
+          "headlines": 1.0,
+          "agnews": 1.0
+        },
+        "0.98": {
+          "mmlupro": 1.0,
+          "headlines": 1.0,
+          "agnews": 1.0
+        },
+        "0.99": {
+          "mmlupro": 1.0,
+          "headlines": 1.0,
+          "agnews": 1.0
+        }
+      },
+      "all_streams_from_alpha": 0.89
+    }
+  },
+  "sec6.4_fixed_mdag_vs_certified_0.70": {
+    "where": "Section 6.4, fixed m = m_dagger / certified, median cost at alpha = 0.70",
+    "value": {
+      "mmlupro": 2.095,
+      "headlines": 3.494,
+      "agnews": 3.742
+    }
+  },
+  "sec6.4_certified_vs_cheaper_fixed": {
+    "where": "Section 6.4, certified median cost vs the cheaper fixed rule",
+    "value": {
+      "combinations": 90,
+      "within_1_percent": 85,
+      "others": [
+        {
+          "ds": "mmlupro",
+          "alpha": 0.95,
+          "excess_percent": 12.46
+        },
+        {
+          "ds": "mmlupro",
+          "alpha": 0.75,
+          "excess_percent": 6.86
+        },
+        {
+          "ds": "agnews",
+          "alpha": 0.97,
+          "excess_percent": 6.75
+        },
+        {
+          "ds": "mmlupro",
+          "alpha": 0.94,
+          "excess_percent": 2.39
+        },
+        {
+          "ds": "mmlupro",
+          "alpha": 0.79,
+          "excess_percent": 1.28
+        }
+      ]
+    }
+  },
+  "appC3_m1_failures": {
+    "where": "Appendix C.3, runs with m_1 = 250, 500 below the target",
+    "value": {
+      "mmlupro_m1=250": {
+        "failures": 0,
+        "runs": 6000
+      },
+      "mmlupro_m1=500": {
+        "failures": 0,
+        "runs": 6000
+      },
+      "headlines_m1=250": {
+        "failures": 0,
+        "runs": 6000
+      },
+      "headlines_m1=500": {
+        "failures": 0,
+        "runs": 6000
+      },
+      "agnews_m1=250": {
+        "failures": 0,
+        "runs": 6000
+      },
+      "agnews_m1=500": {
+        "failures": 0,
+        "runs": 6000
+      }
+    }
+  },
+  "appC3_m1_max_median_difference": {
+    "where": "Appendix C.3, max |median cost ratio, m_1 = 250 or 500, minus m_1 = 1,000|",
+    "value": {
+      "mmlupro": {
+        "value": 0.1121,
+        "alpha": 0.97,
+        "m1": 250
+      },
+      "headlines": {
+        "value": 0.0254,
+        "alpha": 0.98,
+        "m1": 250
+      },
+      "agnews": {
+        "value": 0.0738,
+        "alpha": 0.98,
+        "m1": 250
+      }
+    }
+  },
+  "appC3_long_stream": {
+    "where": "Appendix C.3 and Section 6.4, T = 500,000",
+    "value": {
+      "failures": 0,
+      "runs": 1800,
+      "orders": 20,
+      "targets": 30,
+      "decreasing_targets": {
+        "certified_empirical_m1=1000": 30,
+        "fixed_etc_mdag": 30
+      },
+      "certified_above_fixed_at": {
+        "50k": [],
+        "500k": []
+      },
+      "certified_above_benchmark_at": [
+        0.99
+      ],
+      "alpha_0_95": {
+        "T50k": 1.293,
+        "T500k": 0.787
+      }
+    }
+  },
+  "appC1_frontier_ratio_mmlupro": {
+    "where": "Appendix C.1 and tab:frontier, cost ratio synthetic / real, MMLU-Pro",
+    "value": {
+      "76.0-87.6% away from the steps": {
+        "min": 0.763,
+        "max": 1.249,
+        "levels": 116
+      },
+      "steps within 76.0-87.6%": {
+        "min": 4.494,
+        "max": 4.494,
+        "levels": [
+          84.0
+        ],
+        "steps": 1
+      },
+      "above 87.6%": {
+        "min": 2.432,
+        "max": 7.078,
+        "levels": 4
+      }
+    }
+  },
+  "appC1_frontier_ratio_headlines": {
+    "where": "Appendix C.1 and tab:frontier, cost ratio synthetic / real, Headlines",
+    "value": {
+      "up to 84.2%": {
+        "min": 1.0,
+        "max": 1.0,
+        "levels": 53
+      },
+      "84.3-84.9%, steps": {
+        "min": 1.916,
+        "max": 3.617,
+        "levels": [
+          84.3,
+          84.4,
+          84.6,
+          84.9
+        ],
+        "steps": 3
+      },
+      "85.0-86.7%": {
+        "min": 0.677,
+        "max": 1.129,
+        "levels": 18
+      },
+      "above 86.7%": {
+        "min": 0.554,
+        "max": 0.693,
+        "levels": 3
+      }
+    }
+  },
+  "appC1_frontier_ratio_agnews": {
+    "where": "Appendix C.1 and tab:frontier, cost ratio synthetic / real, AG News",
+    "value": {
+      "up to 86.4%": {
+        "min": 1.0,
+        "max": 1.0,
+        "levels": 25
+      },
+      "86.5-90.2% away from the steps": {
+        "min": 1.0,
+        "max": 1.45,
+        "levels": 34
+      },
+      "steps within 86.5-90.2%": {
+        "min": 1.668,
+        "max": 2.0,
+        "levels": [
+          86.5,
+          86.6,
+          88.4,
+          88.8
+        ],
+        "steps": 3
+      },
+      "above 90.2%": {
+        "min": 1.864,
+        "max": 2.314,
+        "levels": 2
+      }
+    }
+  },
+  "appC1_top_end_accuracy_gap": {
+    "where": "Appendix C.1, real Pareto pipelines above 87.6%: real minus synthetic accuracy",
+    "value": {
+      "pipelines": 8,
+      "min_pp": 0.322,
+      "max_pp": 0.896
+    }
+  },
+  "appC2_camvo_kmin3_cost_factor": {
+    "where": "Appendix C.2, fig:camvo-knob caption, k_min = 3: max / min CaMVo cost",
+    "value": {
+      "headlines": 88.1,
+      "agnews": 51.71
+    }
+  }
+}

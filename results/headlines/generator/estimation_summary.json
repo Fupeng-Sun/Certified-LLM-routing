@@ -1,0 +1,35 @@
+{
+ "T_real": 10000,
+ "labels": 4,
+ "benchmark": "gpt-4-turbo",
+ "benchmark_accuracy_pct": 85.87,
+ "solved_by_all_pct": 50.129999999999995,
+ "missed_by_all_pct": 4.09,
+ "invalid_share_pct": 1.2644444444444445,
+ "loglik_first": -77795.93752438427,
+ "loglik_last": -56349.99895921726,
+ "tau_family": {
+  "Anthropic": 0.7513906285842428,
+  "Gemini": 0.38326351885255067,
+  "J1": 1.851165714041741,
+  "Jamba": 1.0204834888428613,
+  "Meta": 0.5875185410332465,
+  "OpenAI": 1.2028452090733797
+ },
+ "omega_min": 0.6345294470175807,
+ "omega_max": 0.9509628165280826,
+ "models_with_invalid_state": 10,
+ "tau_inv": 1.5,
+ "free_parameters": 493,
+ "delta_hat_min": -2.379151900559367,
+ "delta_hat_max": 4.3228311922678,
+ "TV_ncorrect": 0.02005999999999999,
+ "TV_ncorrect_fixed_t": 0.052939999999999994,
+ "timing": {
+  "fit_s": 30.42075204849243,
+  "generate_syn_csv_noinv_s": 2.2935709953308105,
+  "generate_syn_csv_s": 2.264871120452881,
+  "nu_sweep_s": 102.47457504272461,
+  "total_s": 156.94074392318726
+ }
+}

@@ -1,0 +1,37 @@
+dataset,model,cv_auc
+real questions,Meta-Llama-3-70B-Instruct-Turbo,0.7927028170130235
+real questions,Meta-Llama-3.1-405B-Instruct-Turbo,0.7616324898058192
+real questions,Mistral-7B-Instruct-v0.1,0.8889713448828596
+real questions,Qwen2-72B-Instruct,0.7831330461803867
+real questions,ai21/j1-grande,0.7967138316690251
+real questions,ai21/j1-large,0.856527372206887
+real questions,claude-3-5-sonnet-20240620,0.7677627495135908
+real questions,claude-3-haiku-20240307,0.8482255855164194
+real questions,gemini-1.5-flash,0.7801647576025421
+real questions,gemini-1.5-flash-8b,0.7722754439032564
+real questions,gemini-1.5-pro,0.7700921764107036
+real questions,gemma-2-9b-it,0.7816178911807271
+real questions,gpt-4-turbo,0.7497053885703281
+real questions,gpt-4o-2024-08-06,0.7638663528238332
+real questions,gpt-4o-mini,0.7621879961507909
+real questions,jamba-1.5-large,0.8137951938125031
+real questions,jamba-1.5-mini,0.7680008264359773
+real questions,textsynth/fairseq_gpt_13B,0.80006857801748
+synthetic (matched donors),Meta-Llama-3-70B-Instruct-Turbo,0.7617108142761266
+synthetic (matched donors),Meta-Llama-3.1-405B-Instruct-Turbo,0.7164931079188878
+synthetic (matched donors),Mistral-7B-Instruct-v0.1,0.8616432587020822
+synthetic (matched donors),Qwen2-72B-Instruct,0.7402752802466821
+synthetic (matched donors),ai21/j1-grande,0.726188054688192
+synthetic (matched donors),ai21/j1-large,0.8421711067952968
+synthetic (matched donors),claude-3-5-sonnet-20240620,0.7224601509580717
+synthetic (matched donors),claude-3-haiku-20240307,0.8233692830842797
+synthetic (matched donors),gemini-1.5-flash,0.737293497598776
+synthetic (matched donors),gemini-1.5-flash-8b,0.7378928637822242
+synthetic (matched donors),gemini-1.5-pro,0.7179271441318458
+synthetic (matched donors),gemma-2-9b-it,0.7387593573031649
+synthetic (matched donors),gpt-4-turbo,0.7079893462539297
+synthetic (matched donors),gpt-4o-2024-08-06,0.7071131558489963
+synthetic (matched donors),gpt-4o-mini,0.7165360859208332
+synthetic (matched donors),jamba-1.5-large,0.7974354799651342
+synthetic (matched donors),jamba-1.5-mini,0.7222967610904854
+synthetic (matched donors),textsynth/fairseq_gpt_13B,0.6264031673093012

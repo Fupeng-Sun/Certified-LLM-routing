@@ -1,0 +1,14 @@
+{
+  "dataset": "agnews",
+  "T": 50000,
+  "num_pipelines": 589825,
+  "D_T": 24.74710584995803,
+  "m_dagger": 3956,
+  "Gamma_T": 0.1700767703389236,
+  "C_all": 0.019664332499999597,
+  "regret_bound_usd": 238.12661178597358,
+  "regret_bound_explicit_usd": 242.61256693213062,
+  "benchmark_alone_usd": 149.62259499999996,
+  "T_bound_below_benchmark": 166090.5132026124,
+  "m_Delta_at_Delta_1": 70716
+}

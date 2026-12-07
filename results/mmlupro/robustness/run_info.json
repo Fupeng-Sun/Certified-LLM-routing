@@ -1,0 +1,78 @@
+{
+  "dataset": "mmlupro",
+  "num_orders": 200,
+  "variants": [
+    "certified_empirical_m1=250",
+    "certified_empirical_m1=500",
+    "certified_empirical_m1=1000",
+    "certified_bounds_m1=1000",
+    "fixed_etc_m=1000",
+    "fixed_etc_m=3995"
+  ],
+  "grids": {
+    "certified_empirical_m1=250": [
+      250,
+      300,
+      360,
+      432,
+      519,
+      623,
+      748,
+      898,
+      1078,
+      1294,
+      1553,
+      1864,
+      2237,
+      2685,
+      3222,
+      3867,
+      4024
+    ],
+    "certified_empirical_m1=500": [
+      500,
+      600,
+      720,
+      864,
+      1037,
+      1245,
+      1494,
+      1793,
+      2152,
+      2583,
+      3100,
+      3720,
+      4010
+    ],
+    "certified_empirical_m1=1000": [
+      1000,
+      1200,
+      1440,
+      1728,
+      2074,
+      2489,
+      2987,
+      3585,
+      3995
+    ],
+    "certified_bounds_m1=1000": [
+      1000,
+      1200,
+      1440,
+      1728,
+      2074,
+      2489,
+      2987,
+      3585,
+      3995
+    ],
+    "fixed_etc_m=1000": [
+      1000
+    ],
+    "fixed_etc_m=3995": [
+      3995
+    ]
+  },
+  "C_all_bound": 1.2546013249999999,
+  "seconds": 3707.5
+}

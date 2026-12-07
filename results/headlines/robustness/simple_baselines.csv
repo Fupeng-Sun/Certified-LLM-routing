@@ -1,0 +1,5 @@
+baseline,models,total_cost,agreement,accuracy,fallback_pct
+benchmark only,gpt-4-turbo,166.52902500000002,1.0,0.8565,100.0
+most accurate auxiliary model,Meta-Llama-3.1-405B-Instruct-Turbo,67.77935999999684,0.90358,0.86008,2.696
+bare majority of all auxiliary models,gemini-1.5-flash-8b;gemini-1.5-flash;gpt-4o-mini;Mistral-7B-Instruct-v0.1;jamba-1.5-mini;claude-3-haiku-20240307;gemma-2-9b-it;ai21/j1-large;textsynth/fairseq_gpt_13B;Meta-Llama-3-70B-Instruct-Turbo;Qwen2-72B-Instruct;ai21/j1-grande;gemini-1.5-pro;jamba-1.5-large;gpt-4o-2024-08-06;claude-3-5-sonnet-20240620;Meta-Llama-3.1-405B-Instruct-Turbo,80.73459548749237,0.91732,0.85732,3.866
+unanimity of all auxiliary models,gemini-1.5-flash-8b;gemini-1.5-flash;gpt-4o-mini;Mistral-7B-Instruct-v0.1;jamba-1.5-mini;claude-3-haiku-20240307;gemma-2-9b-it;ai21/j1-large;textsynth/fairseq_gpt_13B;Meta-Llama-3-70B-Instruct-Turbo;Qwen2-72B-Instruct;ai21/j1-grande;gemini-1.5-pro;jamba-1.5-large;gpt-4o-2024-08-06;claude-3-5-sonnet-20240620;Meta-Llama-3.1-405B-Instruct-Turbo,234.33147332749212,0.9972799999999999,0.8591,50.444

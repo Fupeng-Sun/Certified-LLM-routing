@@ -1,0 +1,33 @@
+{
+ "T_real": 3000,
+ "labels": 10,
+ "benchmark": "gpt-5",
+ "benchmark_accuracy_pct": 87.36666666666667,
+ "solved_by_all_pct": 3.5333333333333337,
+ "missed_by_all_pct": 3.3333333333333335,
+ "invalid_share_pct": 1.2157894736842105,
+ "loglik_first": -49695.6478309208,
+ "loglik_last": -45218.62265891497,
+ "tau_family": {
+  "deepseek": 0.6819120473725073,
+  "gemini": 0.6058227284866723,
+  "openai": 1.1239128949582373,
+  "qwen-large": 0.6145825782408163,
+  "small": 1.2753288717756395
+ },
+ "omega_min": 0.2864264725241841,
+ "omega_max": 0.8431150204740593,
+ "models_with_invalid_state": 11,
+ "tau_inv": 1.0,
+ "free_parameters": 165,
+ "delta_hat_min": -2.123371749956167,
+ "delta_hat_max": 3.927330846601965,
+ "TV_ncorrect": 0.03742,
+ "timing": {
+  "fit_s": 5.557072877883911,
+  "generate_syn_csv_noinv_s": 1.6410539150238037,
+  "generate_syn_csv_s": 1.6399648189544678,
+  "nu_sweep_s": 62.921873807907104,
+  "total_s": 71.91868185997009
+ }
+}

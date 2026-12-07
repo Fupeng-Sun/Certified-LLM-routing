@@ -1,0 +1,28 @@
+{
+  "T": 50000,
+  "num_models": 18,
+  "benchmark": "gpt-4-turbo",
+  "full_observation_cost_per_query": 0.008969712636549793,
+  "benchmark_cost_per_query": 0.0033305805000000003,
+  "auxiliary_cost_per_query": 0.005639132136549793,
+  "first_block_full_observation_cost_per_query": 0.008974570354999786,
+  "first_block_benchmark_cost_per_query": 0.0033318749999999967,
+  "benchmark_total_cost": 166.52902500000002,
+  "benchmark_accuracy_percent": 85.65,
+  "budgets": [
+    8.67634575e-06,
+    1.6379600414508022e-05,
+    3.092215518715942e-05,
+    5.837625199768893e-05,
+    0.0001102053455417875,
+    0.00020805066735811684,
+    0.00039276751935544686,
+    0.0007414844000240261,
+    0.0013998079993509662,
+    0.002642621254045888,
+    0.004988860683445872,
+    0.009418198268377283
+  ],
+  "seconds_thriftllm_grid": 24.629948139190674,
+  "seconds_all_pipelines": 26.131155014038086
+}

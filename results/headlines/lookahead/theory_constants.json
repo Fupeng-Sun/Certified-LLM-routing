@@ -1,0 +1,14 @@
+{
+  "dataset": "headlines",
+  "T": 50000,
+  "num_pipelines": 589825,
+  "D_T": 24.74710584995803,
+  "m_dagger": 3956,
+  "Gamma_T": 0.1700767703389236,
+  "C_all": 0.0094895099999997,
+  "regret_bound_usd": 114.9138860324442,
+  "regret_bound_explicit_usd": 117.07869463802533,
+  "benchmark_alone_usd": 166.52902500000002,
+  "T_bound_below_benchmark": 50000.0,
+  "m_Delta_at_Delta_1": 70716
+}

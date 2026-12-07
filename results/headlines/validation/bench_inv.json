@@ -1,0 +1,10 @@
+{
+ "model": "gpt-4-turbo",
+ "idx": 12,
+ "acc_real": 85.87,
+ "acc_syn": 85.65,
+ "mean_cost_real": 0.0033305864999999997,
+ "mean_cost_syn": 0.0033305805000000003,
+ "n_real": 10000,
+ "n_syn": 50000
+}
