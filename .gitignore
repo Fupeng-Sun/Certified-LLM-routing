@@ -11,3 +11,7 @@ __pycache__/
 results/mmlupro/fallacy/pipelines.csv.gz
 results/*/validation/pipelines_inv.npz
 results/*/thriftllm/all_pipelines_full_stream.csv
+# Further data sets (notebook Section 13): SPROUT states no license, so its derived files are
+# rebuilt with data/build_further.py; the sentence embeddings are recomputed on the first run.
+data/raw/further/sprout_*
+data/cache/minilm_further_*
