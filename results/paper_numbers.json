@@ -9,6 +9,39 @@
       "max": 0.678
     }
   },
+  "sec3.2_phi_groups": {
+    "where": "Section 3.2, correlations over all pairs and by group of models",
+    "value": {
+      "all": {
+        "n_pairs": 171,
+        "min": 0.0014,
+        "median": 0.467,
+        "max": 0.678
+      },
+      "large_large": {
+        "n_pairs": 78,
+        "min": 0.4631,
+        "median": 0.5789,
+        "max": 0.678
+      },
+      "large_small": {
+        "n_pairs": 78,
+        "min": 0.0014,
+        "median": 0.3056,
+        "max": 0.506
+      },
+      "small_small": {
+        "n_pairs": 15,
+        "min": 0.0395,
+        "median": 0.2849,
+        "max": 0.6147
+      },
+      "least_accurate": {
+        "model": "phi-4-mini-instruct",
+        "accuracy": 0.1417
+      }
+    }
+  },
   "sec3.3_indep_frontier_vs_benchmark": {
     "where": "Section 3.3, independence frontier at realized accuracy",
     "value": {
