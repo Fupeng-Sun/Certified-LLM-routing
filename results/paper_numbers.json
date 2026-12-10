@@ -26,6 +26,146 @@
       "share_percent": 99.524
     }
   },
+  "sec3.2_further_majority_excess": {
+    "where": "Section 3.2, ten further data sets: majority-wrong share observed minus predicted (pp)",
+    "value": {
+      "independence": [
+        4.695,
+        21.07
+      ],
+      "embedding": [
+        4.695,
+        16.308
+      ]
+    }
+  },
+  "sec3.3_target_benchmark_accuracy": {
+    "where": "Section 3.3, target = accuracy of the benchmark model: cheapest ensemble predicted to meet it under independence",
+    "value": {
+      "mmlupro": {
+        "team": 3,
+        "threshold": 2,
+        "target": 87.367,
+        "predicted": 97.279,
+        "realized": 85.467,
+        "shortfall_pp": 1.9,
+        "cost_predicted": 7.25,
+        "cost_realized": 9.55,
+        "cheapest_feasible": 17.55
+      },
+      "headlines": {
+        "team": 3,
+        "threshold": 2,
+        "target": 85.87,
+        "predicted": 97.308,
+        "realized": 85.62,
+        "shortfall_pp": 0.25,
+        "cost_predicted": 2.01,
+        "cost_realized": 1.1,
+        "cheapest_feasible": 1.77
+      },
+      "agnews": {
+        "team": 3,
+        "threshold": 2,
+        "target": 90.171,
+        "predicted": 98.373,
+        "realized": 88.816,
+        "shortfall_pp": 1.355,
+        "cost_predicted": 1.75,
+        "cost_realized": 1.21,
+        "cheapest_feasible": 6.3
+      },
+      "nqopen": {
+        "team": 3,
+        "threshold": 2,
+        "target": 92.9,
+        "predicted": 98.862,
+        "realized": 87.9,
+        "shortfall_pp": 5.0,
+        "cost_predicted": 0.82,
+        "cost_realized": 0.8,
+        "cheapest_feasible": 3.26
+      }
+    }
+  },
+  "sec3.4_deciles_mmlupro": {
+    "where": "Section 3.4, MMLU-Pro: lowest and highest tenth of the predicted accuracies",
+    "value": {
+      "lowest": [
+        87.49,
+        87.35
+      ],
+      "highest": [
+        99.34,
+        87.11
+      ]
+    }
+  },
+  "sec3.4_selected": {
+    "where": "Section 3.4 and tab:curse, ensemble with the highest predicted accuracy",
+    "value": {
+      "mmlupro": {
+        "team": 13,
+        "threshold": 7,
+        "predicted": 99.936,
+        "realized": 87.133,
+        "benchmark": 87.367,
+        "overstatement_pp": 12.803,
+        "mean_overstatement_pp": 5.786,
+        "spearman": -0.0109,
+        "subsets_pp": {
+          "1": 0.17,
+          "2": 6.669,
+          "4": 11.395
+        }
+      },
+      "headlines": {
+        "team": 17,
+        "threshold": 9,
+        "predicted": 99.974,
+        "realized": 85.97,
+        "benchmark": 85.87,
+        "overstatement_pp": 14.004,
+        "mean_overstatement_pp": 8.726,
+        "spearman": -0.2196,
+        "subsets_pp": {
+          "1": 0.33,
+          "2": 8.506,
+          "4": 11.584
+        }
+      },
+      "agnews": {
+        "team": 15,
+        "threshold": 8,
+        "predicted": 99.996,
+        "realized": 89.789,
+        "benchmark": 90.171,
+        "overstatement_pp": 10.206,
+        "mean_overstatement_pp": 6.592,
+        "spearman": -0.7108,
+        "subsets_pp": {
+          "1": 0.263,
+          "2": 6.471,
+          "4": 8.934
+        }
+      },
+      "nqopen": {
+        "team": 15,
+        "threshold": 8,
+        "predicted": 99.96,
+        "realized": 88.9,
+        "benchmark": 92.9,
+        "overstatement_pp": 11.06,
+        "mean_overstatement_pp": 5.998,
+        "spearman": -0.9302,
+        "subsets_pp": {
+          "1": -0.0,
+          "2": 7.39,
+          "4": 12.091
+        }
+      }
+    }
+  },
   "sec6.3_selection": {
     "where": "Section 6.3, regret decomposition over the 200 orders x 30 targets",
     "value": {
