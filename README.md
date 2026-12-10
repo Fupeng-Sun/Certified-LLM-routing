@@ -1,9 +1,9 @@
-# Certified LLM routing: code and data
+# Cost-optimal LLM ensembles: code and data
 
 Code that reproduces the figures, tables and numbers of the numerical parts of
 
-> F. Sun, Z. Liu, W. Wiesemann. *Models That Fail Together: Certified Cost-Minimal Routing of
-> Queries Across Dependent Language Models.*
+> F. Sun, Z. Liu, W. Wiesemann. *Strength in Numbers? Cost-Optimal LLM Ensembles under Correlated
+> Errors.*
 
 Everything is in one notebook, `LLM_ensemble_paper.ipynb`, organized in the order of the paper.
 
