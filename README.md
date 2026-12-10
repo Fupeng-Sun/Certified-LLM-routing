@@ -25,7 +25,7 @@ Everything is in one notebook, `LLM_ensemble_paper.ipynb`, organized in the orde
 | 14. Regret as a function of the length of the stream | Section 6.3: `fig:scaling` | `results/<ds>/scaling/`, `figures/scaling/scaling.png` |
 | 15. Regret decomposition: exploration, certification, selection | Section 6.3: `fig:regret` | `results/<ds>/selection/`, `figures/selection/regret.png` |
 | 16. ThriftLLM and CaMVo on the 200 random orders | Section 6.4: `fig:comparison`, `fig:comparison-accuracy` (and, through Section 8, `tab:counts`, `tab:matched-all`) | `results/<ds>/baselines_orders/`, `figures/baselines_orders/` |
-| 17. The optimizer's curse under independence on the four tasks | Section 3.4: `tab:curse`; Section 3.3: the ensemble selected for a target equal to the accuracy of the benchmark model; Appendix A: the same analysis for the agreement with the benchmark model (`tab:agreement`) | `results/curse/curse.json`, `results/curse/curse_agreement.json`, `tables/curse.tex`, `tables/agreement.tex` |
+| 17. The optimizer's curse under independence on the four tasks | Section 3.4: `tab:curse`; Section 3.3: the ensemble selected for a target equal to the accuracy of the benchmark model, and the two effects of the dependence (wrong answers of the bare majorities, unanimous and correct teams) on the four tasks; Appendix A: the same analysis for the agreement with the benchmark model (`tab:agreement`) | `results/curse/curse.json`, `results/curse/curse_agreement.json`, `results/curse/curse_effects.json`, `tables/curse.tex`, `tables/agreement.tex` |
 
 `<ds>` is one of the four tasks `mmlupro` (MMLU-Pro), `headlines` (gold-price headlines), `agnews`
 (AG News) and `nqopen` (Natural Questions, free-text answers). Figures go to `figures/<ds>/<stage>/`

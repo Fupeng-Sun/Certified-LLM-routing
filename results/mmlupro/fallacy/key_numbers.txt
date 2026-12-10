@@ -9,7 +9,7 @@ T=3000, M=19, providers=11; benchmark gpt-5 acc 87.37%, total cost $36.17
 [B] strong-13 team: share of questions where a majority is wrong or absent: observed 14.8%, under conditional independence given the embedding 1.55%, under independence 0.323%
 [C] 1245184 pipelines; accuracy overstated by independence: mean 5.79 pp, median 5.51, p90 11.77, max 17.38; within 1 pp: 20.7%
 [C] bare majority (262143): exists real 86.8% ind 88.5%; wrong real 8.03% ind 0.022%; acc real 87.1 ind 98.5
-[C] unanimity (262125): exists real 19.6% ind 5.2%; unanimous&correct real 17.1% ind 5.2%; wrong real 0.83% ind 0.001%
+[C] unanimity (262125): exists real 19.6% ind 5.2%; unanimous&correct real 18.7% ind 5.2%; wrong real 0.83% ind 0.001%
 [C] empirical frontier: 19 pipelines, max acc 88.40%; independence frontier: 61 pipelines, predicted up to 99.94%, realized 67.20-87.43%; shared pipelines 5
    ind-frontier N=1 n=1 [Qwen3-4B] pred 67.2% $0.0 fb 0.0% -> real 67.20% $0.0 fb 0.0%
    ind-frontier N=1 n=1 [Ministral-8B] pred 68.2% $1.0 fb 0.0% -> real 68.17% $1.0 fb 0.0%
@@ -108,5 +108,5 @@ T=3000, M=19, providers=11; benchmark gpt-5 acc 87.37%, total cost $36.17
    independence frontier beyond the single models (56): realized accuracy 85.47-87.43%; max realized cost $268.7 = 7.43 x benchmark ($36.17); predicted accuracy of its bare majorities with |S|>=5: 98.74-99.94%
    shared pipelines: N=1 n=1 [DeepSeek-V3]; N=1 n=1 [DeepSeek-V3.1]; N=1 n=1 [Ministral-8B]; N=1 n=1 [Qwen3-4B]; N=3 n=2 [DeepSeek-V3, DeepSeek-V3.1, Qwen3-235B]
    bare majority: exists real 86.79% ind 88.52%; decided majority right (ratio of means) real 90.75% ind 99.975%; (mean of ratios) real 90.78% ind 99.968%
-   unanimity: unanimous&correct real/ind = 3.26
+   unanimity: unanimous&correct real/ind = 3.58
    benchmark: accuracy 87.37%, total cost $36.17; tab:models mean cost of GPT-5 1.206 cents

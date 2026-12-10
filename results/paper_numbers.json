@@ -204,6 +204,71 @@
       }
     }
   },
+  "sec3.3_effects_four_tasks": {
+    "where": "Section 3.3, the two effects of the dependence on the four tasks: wrong answers of the bare majorities and unanimous and correct teams, realized vs independence",
+    "value": {
+      "mmlupro": {
+        "bare_wrong": [
+          8.025,
+          0.0205
+        ],
+        "bare_wrong_four_or_more": [
+          6.88,
+          9.87
+        ],
+        "unanimous_correct": [
+          18.73,
+          5.24
+        ],
+        "unanimous_correct_ratio": 3.576
+      },
+      "headlines": {
+        "bare_wrong": [
+          11.261,
+          0.0778
+        ],
+        "bare_wrong_four_or_more": [
+          9.78,
+          12.72
+        ],
+        "unanimous_correct": [
+          58.82,
+          17.74
+        ],
+        "unanimous_correct_ratio": 3.315
+      },
+      "agnews": {
+        "bare_wrong": [
+          8.795,
+          0.0331
+        ],
+        "bare_wrong_four_or_more": [
+          7.57,
+          9.53
+        ],
+        "unanimous_correct": [
+          44.81,
+          19.06
+        ],
+        "unanimous_correct_ratio": 2.352
+      },
+      "nqopen": {
+        "bare_wrong": [
+          7.848,
+          0.0095
+        ],
+        "bare_wrong_four_or_more": [
+          6.36,
+          9.81
+        ],
+        "unanimous_correct": [
+          54.24,
+          18.8
+        ],
+        "unanimous_correct_ratio": 2.886
+      }
+    }
+  },
   "sec3.4_deciles_mmlupro": {
     "where": "Section 3.4, MMLU-Pro: lowest and highest tenth of the predicted accuracies",
     "value": {
