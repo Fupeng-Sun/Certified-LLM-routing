@@ -16,25 +16,29 @@
         "n_pairs": 171,
         "min": 0.0014,
         "median": 0.467,
-        "max": 0.678
+        "max": 0.678,
+        "median_residual_embedding": 0.4355
       },
       "large_large": {
         "n_pairs": 78,
         "min": 0.4631,
         "median": 0.5789,
-        "max": 0.678
+        "max": 0.678,
+        "median_residual_embedding": 0.5589
       },
       "large_small": {
         "n_pairs": 78,
         "min": 0.0014,
         "median": 0.3056,
-        "max": 0.506
+        "max": 0.506,
+        "median_residual_embedding": 0.2741
       },
       "small_small": {
         "n_pairs": 15,
         "min": 0.0395,
         "median": 0.2849,
-        "max": 0.6147
+        "max": 0.6147,
+        "median_residual_embedding": 0.2407
       },
       "least_accurate": {
         "model": "phi-4-mini-instruct",
