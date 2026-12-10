@@ -65,6 +65,65 @@
       "four_or_more_share_percent": 99.64
     }
   },
+  "sec3.3_unanimity_vs_bare_majorities": {
+    "where": "Section 3.3, unanimity rules on the realized Pareto frontier: predicted accuracy under independence vs the most accurate ensemble on the independence frontier at no higher predicted cost",
+    "value": [
+      {
+        "team": 2,
+        "predicted": 95.88,
+        "cost_predicted": 18.33,
+        "rival_team": 7,
+        "rival_threshold": 4,
+        "rival_predicted": 99.4,
+        "rival_cost_predicted": 17.36
+      },
+      {
+        "team": 2,
+        "predicted": 95.6,
+        "cost_predicted": 17.18,
+        "rival_team": 5,
+        "rival_threshold": 3,
+        "rival_predicted": 99.35,
+        "rival_cost_predicted": 16.37
+      },
+      {
+        "team": 2,
+        "predicted": 95.91,
+        "cost_predicted": 14.39,
+        "rival_team": 5,
+        "rival_threshold": 3,
+        "rival_predicted": 99.12,
+        "rival_cost_predicted": 14.04
+      },
+      {
+        "team": 3,
+        "predicted": 94.17,
+        "cost_predicted": 25.69,
+        "rival_team": 5,
+        "rival_threshold": 3,
+        "rival_predicted": 99.43,
+        "rival_cost_predicted": 25.38
+      },
+      {
+        "team": 3,
+        "predicted": 94.54,
+        "cost_predicted": 33.84,
+        "rival_team": 9,
+        "rival_threshold": 5,
+        "rival_predicted": 99.58,
+        "rival_cost_predicted": 32.76
+      },
+      {
+        "team": 4,
+        "predicted": 92.96,
+        "cost_predicted": 40.13,
+        "rival_team": 7,
+        "rival_threshold": 4,
+        "rival_predicted": 99.68,
+        "rival_cost_predicted": 39.99
+      }
+    ]
+  },
   "sec3.3_bare_majority_wrong_by_size": {
     "where": "Section 3.3, share of wrong answers of the bare majorities by team size",
     "value": {
