@@ -60,7 +60,9 @@
     "where": "Section 3.3, bare majorities with accuracy in [85%, 89%]",
     "value": {
       "bare_majorities": 262125,
-      "share_percent": 99.524
+      "share_percent": 99.524,
+      "four_or_more_models": 261156,
+      "four_or_more_share_percent": 99.64
     }
   },
   "sec3.3_bare_majority_wrong_by_size": {
