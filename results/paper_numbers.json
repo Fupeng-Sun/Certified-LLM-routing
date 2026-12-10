@@ -56,6 +56,17 @@
       "questions": 3000
     }
   },
+  "sec3.4_selected_vs_similar_accuracy": {
+    "where": "Section 3.4, MMLU-Pro: overstatement of the ensemble with the highest predicted accuracy vs the ensembles within 1 pp of its realized accuracy",
+    "value": {
+      "selected_overstatement_pp": 12.8,
+      "selected_realized": 87.13,
+      "share_within_1pp": 99.38,
+      "max_overstatement_within_1pp": 13.54,
+      "max_overstatement_all": 17.38,
+      "realized_of_most_overstated": 76.53
+    }
+  },
   "sec3.3_bare_majorities_85_89": {
     "where": "Section 3.3, bare majorities with accuracy in [85%, 89%]",
     "value": {
