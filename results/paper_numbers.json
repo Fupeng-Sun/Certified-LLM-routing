@@ -302,7 +302,11 @@
           18.73,
           5.24
         ],
-        "unanimous_correct_ratio": 3.576
+        "unanimous_correct_ratio": 3.576,
+        "overstatement_pp": {
+          "bare_majorities": 11.46,
+          "unanimity_rules": 0.66
+        }
       },
       "headlines": {
         "bare_wrong": [
@@ -318,7 +322,11 @@
           58.82,
           17.74
         ],
-        "unanimous_correct_ratio": 3.315
+        "unanimous_correct_ratio": 3.315,
+        "overstatement_pp": {
+          "bare_majorities": 13.59,
+          "unanimity_rules": 2.26
+        }
       },
       "agnews": {
         "bare_wrong": [
@@ -334,7 +342,11 @@
           44.81,
           19.06
         ],
-        "unanimous_correct_ratio": 2.352
+        "unanimous_correct_ratio": 2.352,
+        "overstatement_pp": {
+          "bare_majorities": 9.94,
+          "unanimity_rules": 1.87
+        }
       },
       "nqopen": {
         "bare_wrong": [
@@ -350,7 +362,11 @@
           54.24,
           18.8
         ],
-        "unanimous_correct_ratio": 2.886
+        "unanimous_correct_ratio": 2.886,
+        "overstatement_pp": {
+          "bare_majorities": 10.59,
+          "unanimity_rules": 1.59
+        }
       }
     }
   },
