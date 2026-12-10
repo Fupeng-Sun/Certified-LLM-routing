@@ -63,6 +63,85 @@
       "share_percent": 99.524
     }
   },
+  "sec3.3_bare_majority_wrong_by_size": {
+    "where": "Section 3.3, share of wrong answers of the bare majorities by team size",
+    "value": {
+      "by_size": {
+        "2": [
+          6.455,
+          0.8236
+        ],
+        "3": [
+          12.305,
+          2.4232
+        ],
+        "4": [
+          6.881,
+          0.0934
+        ],
+        "5": [
+          9.869,
+          0.2286
+        ],
+        "6": [
+          7.077,
+          0.0097
+        ],
+        "7": [
+          9.082,
+          0.022
+        ],
+        "8": [
+          7.197,
+          0.001
+        ],
+        "9": [
+          8.709,
+          0.0021
+        ],
+        "10": [
+          7.281,
+          0.0001
+        ],
+        "11": [
+          8.5,
+          0.0002
+        ],
+        "12": [
+          7.353,
+          0.0
+        ],
+        "13": [
+          8.38,
+          0.0
+        ],
+        "14": [
+          7.424,
+          0.0
+        ],
+        "15": [
+          8.317,
+          0.0
+        ],
+        "16": [
+          7.504,
+          0.0
+        ],
+        "17": [
+          8.317,
+          0.0
+        ],
+        "18": [
+          7.633,
+          0.0
+        ]
+      },
+      "four_or_more": [
+        6.88,
+        9.87
+      ]
+    }
+  },
   "sec3.2_further_majority_excess": {
     "where": "Section 3.2, ten further data sets: majority-wrong share observed minus predicted (pp)",
     "value": {
