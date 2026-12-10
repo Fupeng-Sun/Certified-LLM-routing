@@ -139,7 +139,27 @@
       "four_or_more": [
         6.88,
         9.87
-      ]
+      ],
+      "four_or_more_independence_max": 0.229,
+      "predicted_accuracy_by_size": {
+        "2": 93.0,
+        "3": 95.36,
+        "4": 95.78,
+        "5": 97.99,
+        "6": 97.09,
+        "7": 98.67,
+        "8": 97.91,
+        "9": 99.04,
+        "10": 98.49,
+        "11": 99.3,
+        "12": 98.9,
+        "13": 99.49,
+        "14": 99.2,
+        "15": 99.63,
+        "16": 99.42,
+        "17": 99.73,
+        "18": 99.58
+      }
     }
   },
   "sec3.2_further_majority_excess": {
@@ -216,6 +236,7 @@
           6.88,
           9.87
         ],
+        "bare_wrong_four_or_more_independence_max": 0.229,
         "unanimous_correct": [
           18.73,
           5.24
@@ -231,6 +252,7 @@
           9.78,
           12.72
         ],
+        "bare_wrong_four_or_more_independence_max": 0.581,
         "unanimous_correct": [
           58.82,
           17.74
@@ -246,6 +268,7 @@
           7.57,
           9.53
         ],
+        "bare_wrong_four_or_more_independence_max": 0.259,
         "unanimous_correct": [
           44.81,
           19.06
@@ -261,6 +284,7 @@
           6.36,
           9.81
         ],
+        "bare_wrong_four_or_more_independence_max": 0.014,
         "unanimous_correct": [
           54.24,
           18.8
