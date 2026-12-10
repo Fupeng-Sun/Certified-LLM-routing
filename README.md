@@ -10,21 +10,33 @@ Everything is in one notebook, `LLM_ensemble_paper.ipynb`, organized in the orde
 | Notebook section | Paper | Main outputs |
 |---|---|---|
 | 1. Setup | | paths, per-data-set settings (`DATASETS`), stage switches (`RUN`) |
-| 2. The independence fallacy | Section 3: `fig:dependence19`, `fig:pareto-indep`, `tab:models`, `tab:frontiers` | `results/mmlupro/fallacy/`, `tables/models_mmlupro.tex`, `tables/frontiers_mmlupro.tex` |
-| 3. The generator | Section 6.1, Appendix C.1: `tab:estimation` | `data/synthetic/*.csv`, `results/<ds>/generator/` |
-| 4. Validation of the generator | Section 6.1, Appendix C.1: `fig:fidelity`, `fig:gen-dependence`, `fig:gen-gaps`, `tab:frontier`, `tab:fidelity-summary` | `results/<ds>/validation/` |
-| 5. The certified lookahead procedure | Section 6.3: `fig:alpha-structure`, `tab:alpha-structure`; Section 5.3: the constants of the bounds | `results/<ds>/lookahead/` (constants in `theory_constants.json`), `tables/alpha_structure_<ds>.tex` |
-| 6. ThriftLLM and the hindsight envelope | Sections 6.2-6.3, Appendix C.2 | `results/<ds>/thriftllm/` |
-| 7. CaMVo and the three-way comparison | Sections 6.2-6.3, Appendix C.2: `fig:comparison`, `fig:camvo-knob`, `fig:embedding` | `results/<ds>/camvo/` |
-| 8. Summary tables | `tab:matched`, `tab:counts`, `tab:matched-all`, `tab:camvo-grid` | `tables/*.tex` |
+| 2. The independence assumption on MMLU-Pro | Sections 3.2-3.3: `fig:dependence19`, `fig:pareto-indep`; Appendix A.1: `tab:models`, `tab:frontiers` | `results/mmlupro/fallacy/`, `tables/models_mmlupro.tex`, `tables/frontiers_mmlupro.tex` |
+| 3. The generator | Section 6.1, Appendix D.1: `tab:estimation` | `data/synthetic/*.csv`, `results/<ds>/generator/` |
+| 4. Validation of the generator | Appendix D.1: `fig:fidelity`, `fig:gen-dependence`, `fig:gen-gaps`, `tab:frontier`, `tab:fidelity-summary` | `results/<ds>/validation/` |
+| 5. The certified lookahead algorithm | Appendix D.5: `tab:alpha-structure`; Section 5.5: the constants of the bounds | `results/<ds>/lookahead/` (constants in `theory_constants.json`), `tables/alpha_structure_<ds>.tex` |
+| 6. ThriftLLM and the hindsight envelope | Section 6.4: the envelope in `fig:comparison`; Appendix D.3 | `results/<ds>/thriftllm/` |
+| 7. CaMVo and the comparison on one order | Appendix D.3: `fig:camvo-knob`, `fig:embedding` | `results/<ds>/camvo/` |
+| 8. Summary tables | Section 6.4: `tab:counts`; Appendix D.5: `tab:matched-all`; comparison supplement: `tab:camvo-grid` | `tables/*.tex` |
 | 9. Export to the paper | | copies the figures and tables into the Overleaf project |
-| 10. Random orders, fixed explore-then-commit, simple procedures | Section 6.4: `fig:robustness`, `tab:simple`; Appendix C.3: `fig:m1` | `results/<ds>/robustness/`, `figures/robustness/`, `tables/robustness_*.tex` |
-| 11. Longer streams | Appendix C.3: `tab:long-stream` | `results/mmlupro/long_stream/`, `tables/long_stream_mmlupro.tex` |
-| 12. Further numbers quoted in the paper | Sections 3, 6.3, 6.4, Appendices C.1-C.3: numbers derived from the saved results of Sections 2-11 | `results/paper_numbers.json` |
-| 13. The independence assumption on further data sets | Section 3.2: `tab:further`; Appendix C: `tab:further-app` | `results/further/independence_further.csv`, `tables/further_main.tex`, `tables/further_appendix.tex` |
+| 10. Robustness: random orders, fixed explore-then-commit, simple baselines | Section 6.3: `fig:alpha-structure`, `fig:robustness`; Appendix D.4: `tab:simple`, `fig:m1` | `results/<ds>/robustness/`, `figures/robustness/`, `figures/mmlupro/robustness/`, `tables/robustness_*.tex` |
+| 11. Longer streams | Appendix D.4: `tab:long-stream` | `results/mmlupro/long_stream/`, `tables/long_stream_mmlupro.tex` |
+| 12. Further numbers quoted in the paper | Sections 3, 6.3 and 6.4, Appendix D: numbers derived from the saved results | `results/paper_numbers.json` |
+| 13. The independence assumption on further data sets | Section 3.2: `tab:further`; Appendix D.4: `tab:further-app` | `results/further/independence_further.csv`, `tables/further_main.tex`, `tables/further_appendix.tex` |
+| 14. Regret as a function of the length of the stream | Section 6.3: `fig:scaling` | `results/<ds>/scaling/`, `figures/scaling/scaling.png` |
+| 15. Regret decomposition: exploration, certification, selection | Section 6.3: `fig:regret` | `results/<ds>/selection/`, `figures/selection/regret.png` |
+| 16. ThriftLLM and CaMVo on the 200 random orders | Section 6.4: `fig:comparison`, `fig:comparison-accuracy` (and, through Section 8, `tab:counts`, `tab:matched-all`) | `results/<ds>/baselines_orders/`, `figures/baselines_orders/` |
 
-`<ds>` is one of `mmlupro`, `headlines` (gold-price headlines) and `agnews` (AG News).
-Figures go to `figures/<ds>/<stage>/` at 200 dpi.
+`<ds>` is one of the four tasks `mmlupro` (MMLU-Pro), `headlines` (gold-price headlines), `agnews`
+(AG News) and `nqopen` (Natural Questions, free-text answers). Figures go to `figures/<ds>/<stage>/`
+at 200 dpi. Sections 13-16 were added after the first release and come after the earlier sections
+in the notebook, although the paper quotes them in Sections 3 and 6.
+
+**Terms.** The code keeps the names it had when it was written: an ensemble of the paper (a team of
+auxiliary models with a threshold) is a *pipeline* in the code (`pipeline_id`, `*_pipelines_*`),
+an answer is a *label*, and the cost of a run is `total_procedure_cost` or `total_cost`. The
+certified lookahead algorithm of the paper is the variant `certified_empirical_m1=1000` in
+`results/<ds>/robustness/runs.csv`, `results/<ds>/scaling/runs_*.csv` and
+`results/<ds>/selection/decomposition_robustness.csv`.
 
 ## Running it
 
@@ -38,11 +50,14 @@ The switches in `RUN` (Section 1) decide, stage by stage, whether results are re
 back from `results/`. With all switches off, the notebook redraws every figure and rewrites every
 table from `results/` in about a minute. The stages depend on each other in the order of the
 notebook: the generator writes the synthetic streams, and Sections 4-7 read them; Section 7 also
-reads the results of Sections 5 and 6, and Section 8 reads those of Section 7. Sections 10 and 11
-use the definitions of Sections 3 and 5, Section 11 also those of Section 10, and Section 9 copies
-their figures and tables only if they exist, so run it again after them.
+reads the results of Sections 5 and 6. Sections 10, 11, 14 and 15 use the definitions of Sections 3
+and 5, Sections 11 and 15 also those of Section 10, and Section 16 those of Sections 6, 7 and 10.
+Sections 8 and 12 read the saved results of Sections 13-16 (`results/<ds>/baselines_orders/` and
+the others), and Section 9 copies figures and tables only if they exist; if you recompute
+Sections 13-16, run Sections 8, 9 and 12 again after them.
 
-Wall times with all three data sets (MacBook, 18 cores, 12 numba threads):
+Wall times on a MacBook (18 cores, 12 numba threads), measured with the three classification
+tasks for Sections 2-11 and with all four tasks for Sections 13-16:
 
 | Stage | Time |
 |---|---|
@@ -55,12 +70,15 @@ Wall times with all three data sets (MacBook, 18 cores, 12 numba threads):
 | 10. Random orders (200 orders of each stream, 30 targets, 7 variants) | 2 h |
 | 11. Longer streams (a stream of 500,000 MMLU-Pro queries, 20 orders) | 25 min |
 | 13. Further data sets (18 data sets; sentence embeddings on the first run) | 2 min |
+| 14. Length of the stream (6 lengths from 25,000 to 1,000,000 queries, 4 tasks, 20 orders) | 6 h |
+| 15. Regret decomposition (the 200 orders of Section 10, 30 targets) | 45 min |
+| 16. ThriftLLM and CaMVo on the 200 orders of each stream | 14 h (resumable, one file per order) |
 
 **Files not in git.** The synthetic streams (`data/synthetic/`, 0.8 GB) and seven large
 per-pipeline result files (listed in `.gitignore`) are regenerated by the notebook. After a fresh
 clone, run the notebook once with the switches of Sections 2-7 in `RUN` set to `True` (about 25
 minutes). Section 11 writes a further stream of 500,000 queries (1 GB) to `data/synthetic/` the first
-time it runs.
+time it runs, and Section 14 writes streams of up to 1,000,000 queries (about 14 GB in all).
 
 ## Data
 
@@ -71,10 +89,12 @@ time it runs.
 | `mmlupro_3k_generator_training.csv.gz` | 3,000 MMLU-Pro questions (in December 2026 the answer keys of questions 1650, 2279 and 2488 were restored and the subjects of 220 questions corrected) | 19 | GPT-5 |
 | `headlines_18models_long.csv.gz` | 10,000 gold-price headlines | 18 | GPT-4-Turbo |
 | `agnews_18models_long.csv.gz` | 7,600 AG News items | 18 | Llama-3.1-405B |
+| `freetext/nqopen_16models_long.csv.gz` | 1,000 Natural Questions questions (open book, free-text answers) | 16 | GPT-4o |
 
-Columns include the query text, the model's answer (`predicted_option`, `INVALID` when no label
+Columns include the query text, the model's answer (`predicted_option`, `INVALID` when no answer
 could be read), correctness, invalid flag and the realized cost in US dollars
-(`total_cost_usd`).
+(`total_cost_usd`). On Natural Questions, `predicted_option` is a letter that codes which answers
+to the question are the same (see "The free-text task" below) and `raw_answer` is the model's text.
 
 ### Sources of the responses
 
@@ -148,6 +168,38 @@ DataHolder files. Answers are mapped to the labels A-D, the eighteen models are 
 Qwen3-8B) come from our own local runs. The inference software and its settings were not recorded. `data/source/mmlupro_small_models.csv.gz` is therefore
 the primary record of these runs, and the script starts from it.
 
+### The free-text task: Natural Questions (paper Appendix D.2, `app:freetext`)
+
+`data/raw/freetext/` holds everything from which `nqopen_16models_long.csv.gz` is built, and
+`freetext/` the scripts:
+
+| File | Content | Made by |
+|---|---|---|
+| `helm_nq_openbook/preds/<model>.json`, `instances.json`, `run_spec_gpt4o.json`, `runs.txt` | the answers, token counts and prompts of nineteen models on the 1,000 questions of the open-book version of Natural Questions, from the public HELM Lite release (P. Liang et al., *Holistic Evaluation of Language Models*, TMLR 2023; runs of releases v1.6.0-v1.13.0, listed in `runs.txt`) | `freetext/download_helm.py` |
+| `small_judge_qwen3.5_9b.jsonl` | for every pair of distinct answers to a question, whether the small judge (Qwen3.5-9B, run locally through ollama, temperature 0) finds that they mean the same | `freetext/small_judge.py` |
+| `frontier_judge_claude-haiku-5-5_cli.jsonl`, `frontier_judge_claude-opus-5-5_cli.jsonl` | for every question and distinct answer, whether the frontier judge (Claude Haiku 5.5 and Claude Opus 5.5) finds that it means the same as the answer of GPT-4o and whether it is correct, with the token counts | `freetext/frontier_judge.py --cli` (Claude Code CLI) |
+| `nqopen_16models_long.csv.gz` | the sixteen models used in the paper (three of the nineteen, `DROP` in `build_labels.py`, are not used), with the answers coded by letters and the cost of every call | `freetext/build_labels.py` |
+
+The algorithms use only the decisions of Claude Haiku 5.5 on whether an answer means the same as
+the benchmark answer (charged on every explored query, `explore_extra_cost` in `DATASETS`); the
+decisions of Claude Opus 5.5 determine only the correct answers, which no algorithm observes.
+`freetext/evaluate.py` prints how often the judges agree and how accurate every model is.
+
+To check or rebuild the files (from the repository root):
+
+```bash
+python freetext/download_helm.py --check   # downloads the 21 HELM files and compares them byte by byte
+python freetext/build_labels.py            # rewrites nqopen_16models_long.csv.gz (byte-identical)
+```
+
+The judges are model calls and cannot be repeated exactly; their outputs in `data/raw/freetext/`
+are therefore the primary record. `small_judge.py` needs ollama with the model `qwen3.5:9b`;
+`frontier_judge.py` needs Python 3.10 or later with the `anthropic` package (Message Batches API)
+or the Claude Code CLI, and a credential. Both resume from their output files. Natural Questions
+(T. Kwiatkowski et al., TACL 2019) is released under CC BY-SA 3.0, which applies to the questions,
+passages and reference answers in these files; the HELM code is released under the Apache License
+2.0. Please cite both together with our paper when you use the data.
+
 ### Further data sets (notebook Section 13)
 
 `data/raw/further/` holds, for each further data set on which Section 3.2 of the paper examines the
@@ -158,9 +210,9 @@ them; they are derived from three public releases by `data/build_further.py`:
 | Files | Source | Models | License |
 |---|---|---|---|
 | `arcc`, `medqa`, `winogrande`, `bbh`, `math500` | LLMRouterBench release (above): splits `arcc/test`, `medqa/test`, `winogrande/valid`, `bbh/test`, `math500/test` | the same twenty small models (7-9B) | MIT |
-| `simpleqa`, `livecodebench` (Appendix C) | LLMRouterBench release: `simpleqa/test`, `livecodebench/test` | 14 and 38 | MIT |
+| `simpleqa`, `livecodebench` (Appendix D.4) | LLMRouterBench release: `simpleqa/test`, `livecodebench/test` | 14 and 38 | MIT |
 | `matharena2025`, `matharena2026` | MathArena (M. Balunović et al., *MathArena: Evaluating LLMs on Uncontaminated Math Competitions*, arXiv:2505.23281), data sets `MathArena/<competition>_outputs` on Hugging Face at the revisions pinned in the script: AIME, HMMT (February and November), BRUMO, SMT and CMIMC 2025; AIME and HMMT February 2026 | 21 and 31 | CC BY-NC-SA 4.0, which therefore applies to these two files |
-| `sprout_*` (Appendix C; **not in git**) | SPROUT (S. Somerstep et al., *CARROT: A Cost Aware Rate Optimal Router*, arXiv:2502.03261), `CARROT-LLM-Routing/SPROUT` on Hugging Face | 13 models of 2024 | none stated, so the files are not redistributed |
+| `sprout_*` (Appendix D.4; **not in git**) | SPROUT (S. Somerstep et al., *CARROT: A Cost Aware Rate Optimal Router*, arXiv:2502.03261), `CARROT-LLM-Routing/SPROUT` on Hugging Face | 13 models of 2024 | none stated, so the files are not redistributed |
 
 On MathArena, the first of the four runs of every model is used; a model is kept if it answered at
 least 90% of the problems of the group, and a problem if every kept model answered it. A model that
@@ -182,18 +234,19 @@ only if a file is missing.
 
 Every random step has a fixed seed, so a run from the raw data reproduces `results/` and the tables
 exactly (identical numbers, not just rounded ones; only the recorded run times differ), including
-the six synthetic streams byte for byte. The figures are drawn from these results; run inside
+the eight synthetic streams of 50,000 queries byte for byte. The figures are drawn from these results; run inside
 Jupyter rather than as a script, they can differ by a pixel or two in size. We checked this by
 running the notebook from a fresh clone on macOS (Apple silicon) with the package versions of
 `requirements.txt`. On other platforms, floating-point rounding can change a few synthetic draws (on
 Linux, one of the 950,000 synthetic MMLU-Pro answers and 0.4% of the synthetic costs), so that the
 numbers downstream can differ slightly.
 
-The three data sets are treated identically:
+The four tasks are treated identically:
 
-- one generator (Section 3) writes all three streams;
-- an invalid response is a vote for no label everywhere (`invalid_can_form_consensus = False`);
+- one generator (Section 3) writes all four streams;
+- an invalid response is a vote for no answer everywhere (`invalid_can_form_consensus = False`);
 - CaMVo's text donors are drawn from the real queries.
 
-The certified procedure, ThriftLLM and CaMVo see the same randomly ordered stream of each data set
-(`shuffle_seed` in `DATASETS`).
+The certified algorithm, ThriftLLM and CaMVo see the same randomly ordered stream of each task
+(`shuffle_seed` in `DATASETS`), and on the 200 random orders of Sections 10, 15 and 16 the same
+orders (`shuffle_seed` and the seeds 10,000 to 10,198).

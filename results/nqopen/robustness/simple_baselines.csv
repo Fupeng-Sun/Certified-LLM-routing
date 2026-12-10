@@ -1,0 +1,5 @@
+baseline,models,total_cost,agreement,accuracy,fallback_pct
+benchmark only,gpt-4o-2024-08-06,216.98895999999786,1.0,0.92822,100.0
+most accurate auxiliary model,nova-pro,73.59503999999728,0.85026,0.8472799999999999,0.0
+bare majority of all auxiliary models,nova-micro;nova-lite;gemini-1.5-flash-002;gemini-2.0-flash;mistral-nemo;gpt-4o-mini;Llama-3.1-8B-Instruct-Turbo;jamba-1.5-mini;deepseek-v3;Qwen2.5-7B-Instruct-Turbo;gemma-2-9b-it;nova-pro;Llama-3.3-70B-Instruct-Turbo;Qwen2.5-72B-Instruct-Turbo;gemini-1.5-pro-002,224.3592139749798,0.9371200000000001,0.89444,9.906
+unanimity of all auxiliary models,nova-micro;nova-lite;gemini-1.5-flash-002;gemini-2.0-flash;mistral-nemo;gpt-4o-mini;Llama-3.1-8B-Instruct-Turbo;jamba-1.5-mini;deepseek-v3;Qwen2.5-7B-Instruct-Turbo;gemma-2-9b-it;nova-pro;Llama-3.3-70B-Instruct-Turbo;Qwen2.5-72B-Instruct-Turbo;gemini-1.5-pro-002,402.6801919449808,0.99966,0.9285599999999999,54.366

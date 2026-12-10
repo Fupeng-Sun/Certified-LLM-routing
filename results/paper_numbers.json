@@ -19,173 +19,620 @@
       "questions": 3000
     }
   },
-  "sec3.4_bare_majorities_85_89": {
-    "where": "Section 3.4, bare majorities with accuracy in [85%, 89%]",
+  "sec3.3_bare_majorities_85_89": {
+    "where": "Section 3.3, bare majorities with accuracy in [85%, 89%]",
     "value": {
       "bare_majorities": 262125,
       "share_percent": 99.524
     }
   },
-  "sec6.3_overhead_mmlupro": {
-    "where": "Section 6.3, exploration overhead on MMLU-Pro",
+  "sec6.3_selection": {
+    "where": "Section 6.3, regret decomposition over the 200 orders x 30 targets",
     "value": {
-      "stop_at_1000": {
-        "min": 89.85,
-        "max": 101.03,
-        "runs": 12
+      "mmlupro": {
+        "runs": 6000,
+        "regret_over_benchmark_median": 0.517,
+        "share_overhead": 0.588,
+        "share_certification": 0.4066,
+        "share_selection": 0.0054,
+        "selection_over_benchmark_median": 0.0,
+        "selection_over_benchmark_q90": 0.01376,
+        "selection_over_benchmark_max": 0.06311,
+        "deployed_is_cheapest_certified": 0.7002
       },
-      "m_tau_at_least_3585": {
-        "max": 391.8,
-        "m_tau_of_max": 3995,
-        "runs": 4
+      "headlines": {
+        "runs": 6000,
+        "regret_over_benchmark_median": 0.171,
+        "share_overhead": 0.4656,
+        "share_certification": 0.5326,
+        "share_selection": 0.0018,
+        "selection_over_benchmark_median": 0.0,
+        "selection_over_benchmark_q90": 0.00182,
+        "selection_over_benchmark_max": 0.01396,
+        "deployed_is_cheapest_certified": 0.8198
       },
-      "max_overall": 391.8
-    }
-  },
-  "sec6.3_overhead_headlines_loose": {
-    "where": "Section 6.3, overhead on the headlines for alpha <= 0.74",
-    "value": {
-      "overhead_max": 8.941,
-      "total_max": 10.598,
-      "share": 0.844
-    }
-  },
-  "sec6.3_deployed_vs_envelope_mmlupro": {
-    "where": "Section 6.3, deployed pipeline vs envelope, MMLU-Pro",
-    "value": {
-      "targets": 30,
-      "on_envelope": 18,
-      "within_2_percent": 19,
-      "ratio_by_alpha": {
-        "0.70": 1.3093,
-        "0.71": 1.0241,
-        "0.72": 1.0241,
-        "0.73": 1.0241,
-        "0.74": 1.0241,
-        "0.75": 1.0241,
-        "0.76": 1.0241,
-        "0.77": 0.7809,
-        "0.78": 1.0,
-        "0.79": 1.0,
-        "0.80": 1.0,
-        "0.81": 1.0,
-        "0.82": 1.2684,
-        "0.83": 1.0,
-        "0.84": 1.0,
-        "0.85": 1.0,
-        "0.86": 0.8405,
-        "0.87": 1.1026,
-        "0.88": 1.1026,
-        "0.89": 1.0,
-        "0.90": 1.1026,
-        "0.91": 0.9514,
-        "0.92": 0.9676,
-        "0.93": 1.0,
-        "0.94": 0.9909,
-        "0.95": 1.0013,
-        "0.96": 1.0,
-        "0.97": 1.0,
-        "0.98": 1.0,
-        "0.99": 1.0
+      "agnews": {
+        "runs": 6000,
+        "regret_over_benchmark_median": 0.211,
+        "share_overhead": 0.5862,
+        "share_certification": 0.413,
+        "share_selection": 0.0007,
+        "selection_over_benchmark_median": 0.0,
+        "selection_over_benchmark_q90": 0.0,
+        "selection_over_benchmark_max": 0.01954,
+        "deployed_is_cheapest_certified": 0.935
+      },
+      "nqopen": {
+        "runs": 6000,
+        "regret_over_benchmark_median": 0.277,
+        "share_overhead": 0.5766,
+        "share_certification": 0.4212,
+        "share_selection": 0.0021,
+        "selection_over_benchmark_median": 0.0,
+        "selection_over_benchmark_q90": 0.00214,
+        "selection_over_benchmark_max": 0.03367,
+        "deployed_is_cheapest_certified": 0.8588
       }
     }
   },
-  "sec6.3_camvo_vs_envelope_mmlupro": {
-    "where": "Section 6.3, CaMVo vs envelope, MMLU-Pro",
+  "sec6.3_scaling": {
+    "where": "Section 6.3, stream length T in {25k, ..., 1M}, 20 orders x 30 targets",
     "value": {
-      "below_up_to_agreement": 87.096,
-      "camvo_cost": 29.01,
-      "envelope_cost": 32.51,
-      "ratio_from_90": {
-        "min": 6.503,
-        "max": 26.95,
-        "a_min": 90.0,
-        "a_max": 92.549
+      "mmlupro": {
+        "table": [
+          {
+            "T": 25000,
+            "m_dagger": 2505,
+            "regret_cert": 0.7345,
+            "regret_fixed": 0.9598,
+            "m_tau_median": 1440.0,
+            "m_tau_q10": 1000.0,
+            "m_tau_q90": 2074.0,
+            "at_cap": 0.0117,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.8393,
+            "regret_at_least_5pp": 0.476,
+            "regret_1_to_5pp": 0.7839,
+            "regret_below_1pp": 0.799,
+            "m_tau_at_least_5pp": 1000.0,
+            "m_tau_1_to_5pp": 1440.0,
+            "m_tau_below_1pp": 1000.0
+          },
+          {
+            "T": 50000,
+            "m_dagger": 3995,
+            "regret_cert": 0.5437,
+            "regret_fixed": 0.7897,
+            "m_tau_median": 2074.0,
+            "m_tau_q10": 1000.0,
+            "m_tau_q90": 3585.0,
+            "at_cap": 0.0367,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.6434,
+            "regret_at_least_5pp": 0.313,
+            "regret_1_to_5pp": 0.58,
+            "regret_below_1pp": 0.6297,
+            "m_tau_at_least_5pp": 1000.0,
+            "m_tau_1_to_5pp": 2074.0,
+            "m_tau_below_1pp": 1440.0
+          },
+          {
+            "T": 100000,
+            "m_dagger": 6366,
+            "regret_cert": 0.3794,
+            "regret_fixed": 0.5759,
+            "m_tau_median": 2987.0,
+            "m_tau_q10": 1200.0,
+            "m_tau_q90": 5163.0,
+            "at_cap": 0.0233,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.4778,
+            "regret_at_least_5pp": 0.1504,
+            "regret_1_to_5pp": 0.3794,
+            "regret_below_1pp": 0.5855,
+            "m_tau_at_least_5pp": 1728.0,
+            "m_tau_1_to_5pp": 2987.0,
+            "m_tau_below_1pp": 4302.0
+          },
+          {
+            "T": 200000,
+            "m_dagger": 10138,
+            "regret_cert": 0.3079,
+            "regret_fixed": 0.4305,
+            "m_tau_median": 4302.0,
+            "m_tau_q10": 1440.0,
+            "m_tau_q90": 10138.0,
+            "at_cap": 0.105,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.3663,
+            "regret_at_least_5pp": 0.0919,
+            "regret_1_to_5pp": 0.2821,
+            "regret_below_1pp": 0.4883,
+            "m_tau_at_least_5pp": 2074.0,
+            "m_tau_1_to_5pp": 4302.0,
+            "m_tau_below_1pp": 8924.0
+          },
+          {
+            "T": 500000,
+            "m_dagger": 18741,
+            "regret_cert": 0.1469,
+            "regret_fixed": 0.3146,
+            "m_tau_median": 7436.0,
+            "m_tau_q10": 1728.0,
+            "m_tau_q90": 18507.0,
+            "at_cap": 0.0433,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.2334,
+            "regret_at_least_5pp": 0.0351,
+            "regret_1_to_5pp": 0.1453,
+            "regret_below_1pp": 0.347,
+            "m_tau_at_least_5pp": 1728.0,
+            "m_tau_1_to_5pp": 8180.0,
+            "m_tau_below_1pp": 15422.0
+          },
+          {
+            "T": 1000000,
+            "m_dagger": 29807,
+            "regret_cert": 0.107,
+            "regret_fixed": 0.2499,
+            "m_tau_median": 10709.0,
+            "m_tau_q10": 3585.0,
+            "m_tau_q90": 29807.0,
+            "at_cap": 0.1533,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.1525,
+            "regret_at_least_5pp": 0.0429,
+            "regret_1_to_5pp": 0.0889,
+            "regret_below_1pp": 0.2791,
+            "m_tau_at_least_5pp": 5163.0,
+            "m_tau_1_to_5pp": 8924.0,
+            "m_tau_below_1pp": 22209.0
+          }
+        ],
+        "slope_regret_cert": -0.531,
+        "slope_regret_fixed": -0.375,
+        "slope_m_tau": 0.547,
+        "slope_m_dagger": 0.671,
+        "below_target": 0,
+        "runs": 3600,
+        "slope_regret_by_margin": {
+          "at_least_5pp": -0.733,
+          "1_to_5pp": -0.591,
+          "below_1pp": -0.279
+        },
+        "m_tau_1M_by_margin": {
+          "at_least_5pp": 5163.0,
+          "1_to_5pp": 8924.0,
+          "below_1pp": 22209.0
+        },
+        "m_dagger_1M": 29807
+      },
+      "headlines": {
+        "table": [
+          {
+            "T": 25000,
+            "m_dagger": 2480,
+            "regret_cert": 0.2573,
+            "regret_fixed": 0.2825,
+            "m_tau_median": 1440.0,
+            "m_tau_q10": 1000.0,
+            "m_tau_q90": 2480.0,
+            "at_cap": 0.295,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.2666,
+            "regret_at_least_5pp": 0.1436,
+            "regret_1_to_5pp": 0.3362,
+            "regret_below_1pp": 0.6164,
+            "m_tau_at_least_5pp": 1000.0,
+            "m_tau_1_to_5pp": 2480.0,
+            "m_tau_below_1pp": 2480.0
+          },
+          {
+            "T": 50000,
+            "m_dagger": 3956,
+            "regret_cert": 0.1672,
+            "regret_fixed": 0.2124,
+            "m_tau_median": 2074.0,
+            "m_tau_q10": 1000.0,
+            "m_tau_q90": 3956.0,
+            "at_cap": 0.2517,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.1771,
+            "regret_at_least_5pp": 0.0891,
+            "regret_1_to_5pp": 0.205,
+            "regret_below_1pp": 0.4082,
+            "m_tau_at_least_5pp": 1000.0,
+            "m_tau_1_to_5pp": 2074.0,
+            "m_tau_below_1pp": 3956.0
+          },
+          {
+            "T": 100000,
+            "m_dagger": 6304,
+            "regret_cert": 0.0964,
+            "regret_fixed": 0.1697,
+            "m_tau_median": 1728.0,
+            "m_tau_q10": 1000.0,
+            "m_tau_q90": 6304.0,
+            "at_cap": 0.1267,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.1057,
+            "regret_at_least_5pp": 0.0392,
+            "regret_1_to_5pp": 0.1304,
+            "regret_below_1pp": 0.2771,
+            "m_tau_at_least_5pp": 1440.0,
+            "m_tau_1_to_5pp": 3585.0,
+            "m_tau_below_1pp": 6196.0
+          },
+          {
+            "T": 200000,
+            "m_dagger": 10040,
+            "regret_cert": 0.0576,
+            "regret_fixed": 0.135,
+            "m_tau_median": 2987.0,
+            "m_tau_q10": 1000.0,
+            "m_tau_q90": 10040.0,
+            "at_cap": 0.2583,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.0672,
+            "regret_at_least_5pp": 0.0197,
+            "regret_1_to_5pp": 0.0866,
+            "regret_below_1pp": 0.2152,
+            "m_tau_at_least_5pp": 1440.0,
+            "m_tau_1_to_5pp": 5163.0,
+            "m_tau_below_1pp": 10040.0
+          },
+          {
+            "T": 500000,
+            "m_dagger": 18562,
+            "regret_cert": 0.0198,
+            "regret_fixed": 0.0997,
+            "m_tau_median": 3585.0,
+            "m_tau_q10": 1200.0,
+            "m_tau_q90": 18507.0,
+            "at_cap": 0.015,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.0292,
+            "regret_at_least_5pp": 0.0083,
+            "regret_1_to_5pp": 0.0452,
+            "regret_below_1pp": 0.1512,
+            "m_tau_at_least_5pp": 1440.0,
+            "m_tau_1_to_5pp": 5163.0,
+            "m_tau_below_1pp": 18507.0
+          },
+          {
+            "T": 1000000,
+            "m_dagger": 29524,
+            "regret_cert": 0.012,
+            "regret_fixed": 0.0792,
+            "m_tau_median": 4302.0,
+            "m_tau_q10": 1000.0,
+            "m_tau_q90": 29524.0,
+            "at_cap": 0.2817,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.0215,
+            "regret_at_least_5pp": 0.0043,
+            "regret_1_to_5pp": 0.0188,
+            "regret_below_1pp": 0.1248,
+            "m_tau_at_least_5pp": 1440.0,
+            "m_tau_1_to_5pp": 6816.0,
+            "m_tau_below_1pp": 29524.0
+          }
+        ],
+        "slope_regret_cert": -0.857,
+        "slope_regret_fixed": -0.34,
+        "slope_m_tau": 0.294,
+        "slope_m_dagger": 0.671,
+        "below_target": 0,
+        "runs": 3600,
+        "slope_regret_by_margin": {
+          "at_least_5pp": -0.972,
+          "1_to_5pp": -0.745,
+          "below_1pp": -0.429
+        },
+        "m_tau_1M_by_margin": {
+          "at_least_5pp": 1440.0,
+          "1_to_5pp": 6816.0,
+          "below_1pp": 29524.0
+        },
+        "m_dagger_1M": 29524
+      },
+      "agnews": {
+        "table": [
+          {
+            "T": 25000,
+            "m_dagger": 2480,
+            "regret_cert": 0.3234,
+            "regret_fixed": 0.5866,
+            "m_tau_median": 1000.0,
+            "m_tau_q10": 1000.0,
+            "m_tau_q90": 2074.0,
+            "at_cap": 0.0967,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.3328,
+            "regret_at_least_5pp": 0.2445,
+            "regret_1_to_5pp": 0.5911,
+            "regret_below_1pp": 1.0895,
+            "m_tau_at_least_5pp": 1000.0,
+            "m_tau_1_to_5pp": 1728.0,
+            "m_tau_below_1pp": 1000.0
+          },
+          {
+            "T": 50000,
+            "m_dagger": 3956,
+            "regret_cert": 0.2116,
+            "regret_fixed": 0.4678,
+            "m_tau_median": 1000.0,
+            "m_tau_q10": 1000.0,
+            "m_tau_q90": 3585.0,
+            "at_cap": 0.0883,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.2208,
+            "regret_at_least_5pp": 0.1269,
+            "regret_1_to_5pp": 0.3678,
+            "regret_below_1pp": 0.8555,
+            "m_tau_at_least_5pp": 1000.0,
+            "m_tau_1_to_5pp": 2074.0,
+            "m_tau_below_1pp": 2987.0
+          },
+          {
+            "T": 100000,
+            "m_dagger": 6304,
+            "regret_cert": 0.1026,
+            "regret_fixed": 0.3727,
+            "m_tau_median": 1200.0,
+            "m_tau_q10": 1000.0,
+            "m_tau_q90": 5163.0,
+            "at_cap": 0.0183,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.1118,
+            "regret_at_least_5pp": 0.0678,
+            "regret_1_to_5pp": 0.2237,
+            "regret_below_1pp": 0.5618,
+            "m_tau_at_least_5pp": 1000.0,
+            "m_tau_1_to_5pp": 2738.0,
+            "m_tau_below_1pp": 5163.0
+          },
+          {
+            "T": 200000,
+            "m_dagger": 10040,
+            "regret_cert": 0.0602,
+            "regret_fixed": 0.2968,
+            "m_tau_median": 1440.0,
+            "m_tau_q10": 1000.0,
+            "m_tau_q90": 6196.0,
+            "at_cap": 0.065,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.0693,
+            "regret_at_least_5pp": 0.0384,
+            "regret_1_to_5pp": 0.1494,
+            "regret_below_1pp": 0.3635,
+            "m_tau_at_least_5pp": 1000.0,
+            "m_tau_1_to_5pp": 2987.0,
+            "m_tau_below_1pp": 6196.0
+          },
+          {
+            "T": 500000,
+            "m_dagger": 18562,
+            "regret_cert": 0.0292,
+            "regret_fixed": 0.2194,
+            "m_tau_median": 1728.0,
+            "m_tau_q10": 1000.0,
+            "m_tau_q90": 12851.0,
+            "at_cap": 0.0,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.0383,
+            "regret_at_least_5pp": 0.017,
+            "regret_1_to_5pp": 0.0687,
+            "regret_below_1pp": 0.2127,
+            "m_tau_at_least_5pp": 1200.0,
+            "m_tau_1_to_5pp": 4302.0,
+            "m_tau_below_1pp": 12851.0
+          },
+          {
+            "T": 1000000,
+            "m_dagger": 29524,
+            "regret_cert": 0.0189,
+            "regret_fixed": 0.1745,
+            "m_tau_median": 2074.0,
+            "m_tau_q10": 1000.0,
+            "m_tau_q90": 18507.0,
+            "at_cap": 0.0683,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.0282,
+            "regret_at_least_5pp": 0.0085,
+            "regret_1_to_5pp": 0.0432,
+            "regret_below_1pp": 0.1607,
+            "m_tau_at_least_5pp": 1440.0,
+            "m_tau_1_to_5pp": 4302.0,
+            "m_tau_below_1pp": 18507.0
+          }
+        ],
+        "slope_regret_cert": -0.793,
+        "slope_regret_fixed": -0.329,
+        "slope_m_tau": 0.211,
+        "slope_m_dagger": 0.671,
+        "below_target": 0,
+        "runs": 3600,
+        "slope_regret_by_margin": {
+          "at_least_5pp": -0.898,
+          "1_to_5pp": -0.712,
+          "below_1pp": -0.545
+        },
+        "m_tau_1M_by_margin": {
+          "at_least_5pp": 1440.0,
+          "1_to_5pp": 4302.0,
+          "below_1pp": 18507.0
+        },
+        "m_dagger_1M": 29524
+      },
+      "nqopen": {
+        "table": [
+          {
+            "T": 25000,
+            "m_dagger": 2428,
+            "regret_cert": 0.4207,
+            "regret_fixed": 0.474,
+            "m_tau_median": 1440.0,
+            "m_tau_q10": 1000.0,
+            "m_tau_q90": 2428.0,
+            "at_cap": 0.2733,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.5141,
+            "regret_at_least_5pp": 0.3063,
+            "regret_1_to_5pp": 0.4207,
+            "regret_below_1pp": 0.5844,
+            "m_tau_at_least_5pp": 1440.0,
+            "m_tau_1_to_5pp": 2074.0,
+            "m_tau_below_1pp": 1901.0
+          },
+          {
+            "T": 50000,
+            "m_dagger": 3874,
+            "regret_cert": 0.2815,
+            "regret_fixed": 0.3839,
+            "m_tau_median": 2489.0,
+            "m_tau_q10": 1728.0,
+            "m_tau_q90": 3874.0,
+            "at_cap": 0.25,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.3838,
+            "regret_at_least_5pp": 0.2475,
+            "regret_1_to_5pp": 0.2719,
+            "regret_below_1pp": 0.4391,
+            "m_tau_at_least_5pp": 2074.0,
+            "m_tau_1_to_5pp": 2489.0,
+            "m_tau_below_1pp": 3585.0
+          },
+          {
+            "T": 100000,
+            "m_dagger": 6175,
+            "regret_cert": 0.2288,
+            "regret_fixed": 0.2805,
+            "m_tau_median": 4302.0,
+            "m_tau_q10": 2074.0,
+            "m_tau_q90": 6175.0,
+            "at_cap": 0.3,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.3089,
+            "regret_at_least_5pp": 0.095,
+            "regret_1_to_5pp": 0.2284,
+            "regret_below_1pp": 0.3225,
+            "m_tau_at_least_5pp": 2489.0,
+            "m_tau_1_to_5pp": 4302.0,
+            "m_tau_below_1pp": 5163.0
+          },
+          {
+            "T": 200000,
+            "m_dagger": 9837,
+            "regret_cert": 0.1856,
+            "regret_fixed": 0.2018,
+            "m_tau_median": 7436.0,
+            "m_tau_q10": 2074.0,
+            "m_tau_q90": 9837.0,
+            "at_cap": 0.3367,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.2977,
+            "regret_at_least_5pp": 0.0563,
+            "regret_1_to_5pp": 0.1683,
+            "regret_below_1pp": 0.2606,
+            "m_tau_at_least_5pp": 2987.0,
+            "m_tau_1_to_5pp": 7436.0,
+            "m_tau_below_1pp": 9837.0
+          },
+          {
+            "T": 500000,
+            "m_dagger": 18191,
+            "regret_cert": 0.1067,
+            "regret_fixed": 0.1381,
+            "m_tau_median": 12851.0,
+            "m_tau_q10": 2489.0,
+            "m_tau_q90": 18191.0,
+            "at_cap": 0.3833,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.228,
+            "regret_at_least_5pp": 0.0225,
+            "regret_1_to_5pp": 0.097,
+            "regret_below_1pp": 0.2017,
+            "m_tau_at_least_5pp": 2987.0,
+            "m_tau_1_to_5pp": 10709.0,
+            "m_tau_below_1pp": 18191.0
+          },
+          {
+            "T": 1000000,
+            "m_dagger": 28937,
+            "regret_cert": 0.0668,
+            "regret_fixed": 0.1096,
+            "m_tau_median": 15422.0,
+            "m_tau_q10": 2489.0,
+            "m_tau_q90": 28937.0,
+            "at_cap": 0.265,
+            "below_target": 0,
+            "runs": 600,
+            "cost_cert": 0.1954,
+            "regret_at_least_5pp": 0.0113,
+            "regret_1_to_5pp": 0.0494,
+            "regret_below_1pp": 0.1401,
+            "m_tau_at_least_5pp": 2987.0,
+            "m_tau_1_to_5pp": 12851.0,
+            "m_tau_below_1pp": 28937.0
+          }
+        ],
+        "slope_regret_cert": -0.475,
+        "slope_regret_fixed": -0.412,
+        "slope_m_tau": 0.663,
+        "slope_m_dagger": 0.672,
+        "below_target": 0,
+        "runs": 3600,
+        "slope_regret_by_margin": {
+          "at_least_5pp": -0.931,
+          "1_to_5pp": -0.544,
+          "below_1pp": -0.371
+        },
+        "m_tau_1M_by_margin": {
+          "at_least_5pp": 2987.0,
+          "1_to_5pp": 12851.0,
+          "below_1pp": 28937.0
+        },
+        "m_dagger_1M": 28937
       }
     }
   },
-  "sec6.3_deployed_vs_envelope_headlines": {
-    "where": "Section 6.3, deployed pipeline vs envelope, Headlines",
+  "sec6.3_scaling_mmlupro_near_misses": {
+    "where": "Section 6.3, MMLU-Pro (50k), margin >= 5 pp: cheaper ensembles with agreement in [alpha - 5 pp, alpha)",
     "value": {
-      "targets": 30,
-      "on_envelope": 27,
-      "within_2_percent": 28,
-      "ratio_by_alpha": {
-        "0.70": 0.3692,
-        "0.71": 0.3692,
-        "0.72": 0.3692,
-        "0.73": 0.3692,
-        "0.74": 0.3692,
-        "0.75": 1.0,
-        "0.76": 0.8965,
-        "0.77": 1.0,
-        "0.78": 0.683,
-        "0.79": 1.0,
-        "0.80": 0.8965,
-        "0.81": 0.7531,
-        "0.82": 0.7531,
-        "0.83": 1.0,
-        "0.84": 0.8806,
-        "0.85": 0.9302,
-        "0.86": 0.9134,
-        "0.87": 0.8965,
-        "0.88": 0.683,
-        "0.89": 0.9302,
-        "0.90": 1.0,
-        "0.91": 0.8246,
-        "0.92": 1.0,
-        "0.93": 1.0,
-        "0.94": 1.0142,
-        "0.95": 1.0358,
-        "0.96": 1.1724,
-        "0.97": 1.0,
-        "0.98": 1.0,
-        "0.99": 1.0
-      }
+      "0.72": 2,
+      "0.73": 2,
+      "0.74": 2,
+      "0.75": 2,
+      "0.81": 1,
+      "0.82": 1
     }
   },
-  "sec6.3_deployed_vs_envelope_agnews": {
-    "where": "Section 6.3, deployed pipeline vs envelope, AG News",
-    "value": {
-      "targets": 30,
-      "on_envelope": 29,
-      "within_2_percent": 29,
-      "ratio_by_alpha": {
-        "0.70": 0.5103,
-        "0.71": 0.5103,
-        "0.72": 0.5103,
-        "0.73": 0.5103,
-        "0.74": 0.5103,
-        "0.75": 0.5103,
-        "0.76": 0.5103,
-        "0.77": 0.5103,
-        "0.78": 1.0,
-        "0.79": 1.0,
-        "0.80": 1.0,
-        "0.81": 1.0,
-        "0.82": 0.8342,
-        "0.83": 1.0,
-        "0.84": 1.0,
-        "0.85": 1.0,
-        "0.86": 1.0,
-        "0.87": 0.6527,
-        "0.88": 1.0,
-        "0.89": 1.0,
-        "0.90": 1.0,
-        "0.91": 0.9327,
-        "0.92": 1.0,
-        "0.93": 1.0,
-        "0.94": 0.9327,
-        "0.95": 0.8431,
-        "0.96": 1.0767,
-        "0.97": 0.9864,
-        "0.98": 1.0,
-        "0.99": 1.0
-      }
-    }
-  },
-  "sec6.4_min_margin": {
-    "where": "Section 6.4, smallest margin over the target (pipeline deployed)",
+  "sec6.3_min_margin": {
+    "where": "Section 6.3, smallest margin over the target (ensemble deployed)",
     "value": {
       "per_stream": {
         "mmlupro": {
@@ -199,29 +646,35 @@
         "agnews": {
           "min_margin_pp": 2.668,
           "alpha": 0.97
+        },
+        "nqopen": {
+          "min_margin_pp": 2.65,
+          "alpha": 0.97
         }
       },
-      "min_stream": "agnews",
-      "min_pp": 2.668
+      "min_stream": "nqopen",
+      "min_pp": 2.65
     }
   },
-  "sec6.4_failures": {
-    "where": "Section 6.4, certified runs below their target",
+  "sec6.3_failures": {
+    "where": "Section 6.3, certified runs below their target",
     "value": {
       "failures": {
         "mmlupro": 0,
         "headlines": 0,
-        "agnews": 0
+        "agnews": 0,
+        "nqopen": 0
       },
       "runs": {
         "mmlupro": 6000,
         "headlines": 6000,
-        "agnews": 6000
+        "agnews": 6000,
+        "nqopen": 6000
       }
     }
   },
-  "sec6.4_safety_bound": {
-    "where": "Section 6.4, bound 2 delta / (7 + 3 R_bar) of thm:safety",
+  "sec6.3_safety_bound": {
+    "where": "Section 6.3, bound 2 delta / (7 + 3 R_bar) of thm:safety",
     "value": {
       "mmlupro": {
         "r_bar": 24.0,
@@ -237,193 +690,245 @@
         "r_bar": 24.0,
         "delta": 0.05,
         "bound_percent": 0.1266
+      },
+      "nqopen": {
+        "r_bar": 24.0,
+        "delta": 0.05,
+        "bound_percent": 0.1266
       }
     }
   },
-  "sec6.4_cost_spread": {
-    "where": "Section 6.4, median over targets of (q90 - q10) / median of total cost",
+  "sec6.3_cost_spread": {
+    "where": "Section 6.3, median over targets of (q90 - q10) / median of total cost",
     "value": {
-      "mmlupro": 13.02,
-      "headlines": 14.26,
-      "agnews": 10.03
+      "mmlupro": 13.03,
+      "headlines": 14.28,
+      "agnews": 10.02,
+      "nqopen": 10.3
     }
   },
-  "sec6.4_fixed_m1_benchmark_share": {
-    "where": "Section 6.4, fixed m = 1,000: share of orders deploying the benchmark",
+  "sec6.3_fixed_m1_benchmark_share": {
+    "where": "Section 6.3, fixed m = 1,000: share of orders deploying the benchmark",
     "value": {
       "by_alpha": {
         "0.70": {
           "mmlupro": 0.0,
           "headlines": 0.0,
-          "agnews": 0.0
+          "agnews": 0.0,
+          "nqopen": 0.0
         },
         "0.71": {
           "mmlupro": 0.0,
           "headlines": 0.0,
-          "agnews": 0.0
+          "agnews": 0.0,
+          "nqopen": 0.0
         },
         "0.72": {
           "mmlupro": 0.0,
           "headlines": 0.0,
-          "agnews": 0.0
+          "agnews": 0.0,
+          "nqopen": 0.0
         },
         "0.73": {
           "mmlupro": 0.0,
           "headlines": 0.0,
-          "agnews": 0.0
+          "agnews": 0.0,
+          "nqopen": 0.0
         },
         "0.74": {
           "mmlupro": 0.0,
           "headlines": 0.0,
-          "agnews": 0.0
+          "agnews": 0.0,
+          "nqopen": 0.0
         },
         "0.75": {
           "mmlupro": 0.0,
           "headlines": 0.0,
-          "agnews": 0.0
+          "agnews": 0.0,
+          "nqopen": 0.0
         },
         "0.76": {
           "mmlupro": 0.0,
           "headlines": 0.0,
-          "agnews": 0.0
+          "agnews": 0.0,
+          "nqopen": 0.0
         },
         "0.77": {
           "mmlupro": 0.0,
           "headlines": 0.0,
-          "agnews": 0.0
+          "agnews": 0.0,
+          "nqopen": 0.0
         },
         "0.78": {
           "mmlupro": 0.0,
           "headlines": 0.0,
-          "agnews": 0.0
+          "agnews": 0.0,
+          "nqopen": 0.0
         },
         "0.79": {
           "mmlupro": 0.0,
           "headlines": 0.0,
-          "agnews": 0.0
+          "agnews": 0.0,
+          "nqopen": 0.0
         },
         "0.80": {
           "mmlupro": 0.0,
           "headlines": 0.0,
-          "agnews": 0.0
+          "agnews": 0.0,
+          "nqopen": 0.0
         },
         "0.81": {
           "mmlupro": 0.0,
           "headlines": 0.0,
-          "agnews": 0.0
+          "agnews": 0.0,
+          "nqopen": 0.0
         },
         "0.82": {
           "mmlupro": 0.0,
           "headlines": 0.0,
-          "agnews": 0.0
+          "agnews": 0.0,
+          "nqopen": 0.0
         },
         "0.83": {
           "mmlupro": 0.0,
           "headlines": 0.0,
-          "agnews": 0.0
+          "agnews": 0.0,
+          "nqopen": 0.0
         },
         "0.84": {
           "mmlupro": 0.0,
           "headlines": 0.0,
-          "agnews": 0.0
+          "agnews": 0.0,
+          "nqopen": 0.0
         },
         "0.85": {
           "mmlupro": 0.0,
           "headlines": 0.0,
-          "agnews": 0.0
+          "agnews": 0.0,
+          "nqopen": 0.0
         },
         "0.86": {
           "mmlupro": 0.0,
           "headlines": 0.0,
-          "agnews": 0.0
+          "agnews": 0.0,
+          "nqopen": 0.0
         },
         "0.87": {
           "mmlupro": 0.0,
           "headlines": 0.125,
-          "agnews": 0.0
+          "agnews": 0.0,
+          "nqopen": 0.0
         },
         "0.88": {
           "mmlupro": 0.04,
           "headlines": 0.765,
-          "agnews": 0.0
+          "agnews": 0.0,
+          "nqopen": 0.0
         },
         "0.89": {
           "mmlupro": 1.0,
           "headlines": 1.0,
-          "agnews": 1.0
+          "agnews": 1.0,
+          "nqopen": 0.31
         },
         "0.90": {
           "mmlupro": 1.0,
           "headlines": 1.0,
-          "agnews": 1.0
+          "agnews": 1.0,
+          "nqopen": 1.0
         },
         "0.91": {
           "mmlupro": 1.0,
           "headlines": 1.0,
-          "agnews": 1.0
+          "agnews": 1.0,
+          "nqopen": 1.0
         },
         "0.92": {
           "mmlupro": 1.0,
           "headlines": 1.0,
-          "agnews": 1.0
+          "agnews": 1.0,
+          "nqopen": 1.0
         },
         "0.93": {
           "mmlupro": 1.0,
           "headlines": 1.0,
-          "agnews": 1.0
+          "agnews": 1.0,
+          "nqopen": 1.0
         },
         "0.94": {
           "mmlupro": 1.0,
           "headlines": 1.0,
-          "agnews": 1.0
+          "agnews": 1.0,
+          "nqopen": 1.0
         },
         "0.95": {
           "mmlupro": 1.0,
           "headlines": 1.0,
-          "agnews": 1.0
+          "agnews": 1.0,
+          "nqopen": 1.0
         },
         "0.96": {
           "mmlupro": 1.0,
           "headlines": 1.0,
-          "agnews": 1.0
+          "agnews": 1.0,
+          "nqopen": 1.0
         },
         "0.97": {
           "mmlupro": 1.0,
           "headlines": 1.0,
-          "agnews": 1.0
+          "agnews": 1.0,
+          "nqopen": 1.0
         },
         "0.98": {
           "mmlupro": 1.0,
           "headlines": 1.0,
-          "agnews": 1.0
+          "agnews": 1.0,
+          "nqopen": 1.0
         },
         "0.99": {
           "mmlupro": 1.0,
           "headlines": 1.0,
-          "agnews": 1.0
+          "agnews": 1.0,
+          "nqopen": 1.0
         }
       },
-      "all_streams_from_alpha": 0.89
+      "all_streams_from_alpha": 0.9
     }
   },
-  "sec6.4_fixed_mdag_vs_certified_0.70": {
-    "where": "Section 6.4, fixed m = m_dagger / certified, median cost at alpha = 0.70",
+  "sec6.3_fixed_mdag_vs_certified_0.70": {
+    "where": "Section 6.3, fixed m = m_dagger / certified, median cost at alpha = 0.70",
     "value": {
       "mmlupro": 2.095,
       "headlines": 3.494,
-      "agnews": 3.742
+      "agnews": 3.742,
+      "nqopen": 2.075
     }
   },
-  "sec6.4_certified_vs_cheaper_fixed": {
-    "where": "Section 6.4, certified median cost vs the cheaper fixed rule",
+  "sec6.3_certified_vs_cheaper_fixed": {
+    "where": "Section 6.3, certified median cost vs the cheaper fixed rule",
     "value": {
-      "combinations": 90,
-      "within_1_percent": 85,
+      "combinations": 120,
+      "within_1_percent": 110,
       "others": [
+        {
+          "ds": "nqopen",
+          "alpha": 0.73,
+          "excess_percent": 24.68
+        },
+        {
+          "ds": "nqopen",
+          "alpha": 0.74,
+          "excess_percent": 20.21
+        },
+        {
+          "ds": "nqopen",
+          "alpha": 0.75,
+          "excess_percent": 14.16
+        },
         {
           "ds": "mmlupro",
           "alpha": 0.95,
-          "excess_percent": 12.46
+          "excess_percent": 12.52
         },
         {
           "ds": "mmlupro",
@@ -433,12 +938,22 @@
         {
           "ds": "agnews",
           "alpha": 0.97,
-          "excess_percent": 6.75
+          "excess_percent": 6.78
+        },
+        {
+          "ds": "nqopen",
+          "alpha": 0.97,
+          "excess_percent": 4.85
+        },
+        {
+          "ds": "nqopen",
+          "alpha": 0.76,
+          "excess_percent": 2.98
         },
         {
           "ds": "mmlupro",
           "alpha": 0.94,
-          "excess_percent": 2.39
+          "excess_percent": 2.41
         },
         {
           "ds": "mmlupro",
@@ -448,8 +963,468 @@
       ]
     }
   },
-  "appC3_m1_failures": {
-    "where": "Appendix C.3, runs with m_1 = 250, 500 below the target",
+  "sec6.3_margin_median": {
+    "where": "Section 6.3, margin over the target (median over the orders, pp)",
+    "value": {
+      "alpha_0_70": {
+        "mmlupro": 21.35,
+        "headlines": 21.1,
+        "agnews": 23.52,
+        "nqopen": 13.21
+      },
+      "alpha_0_99": {
+        "mmlupro": 1.0,
+        "headlines": 1.0,
+        "agnews": 1.0,
+        "nqopen": 1.0
+      }
+    }
+  },
+  "sec6.3_cost_vs_benchmark": {
+    "where": "Section 6.3, mean cost of the certified runs relative to the benchmark model alone",
+    "value": {
+      "mmlupro": {
+        "cheaper_up_to_alpha": 0.9,
+        "at_0_90": 0.925,
+        "above_benchmark_alphas": [
+          0.91,
+          0.92,
+          0.93,
+          0.94,
+          0.95,
+          0.96,
+          0.97,
+          0.98,
+          0.99
+        ],
+        "above_max": 1.288,
+        "p_star_there": [
+          0.18,
+          0.706
+        ]
+      },
+      "headlines": {
+        "cheaper_up_to_alpha": 0.96,
+        "at_0_90": 0.306,
+        "above_benchmark_alphas": [
+          0.97,
+          0.98,
+          0.99
+        ],
+        "above_max": 1.038,
+        "p_star_there": [
+          0.201,
+          0.492
+        ]
+      },
+      "agnews": {
+        "cheaper_up_to_alpha": 0.96,
+        "at_0_90": 0.332,
+        "above_benchmark_alphas": [
+          0.97,
+          0.98,
+          0.99
+        ],
+        "above_max": 1.169,
+        "p_star_there": [
+          0.074,
+          0.232
+        ]
+      },
+      "nqopen": {
+        "cheaper_up_to_alpha": 0.96,
+        "at_0_90": 0.543,
+        "above_benchmark_alphas": [
+          0.97,
+          0.98,
+          0.99
+        ],
+        "above_max": 1.109,
+        "p_star_there": [
+          0.404,
+          0.57
+        ]
+      }
+    }
+  },
+  "sec6.3_alpha_structure_mmlupro": {
+    "where": "Section 6.3, deployed ensembles on MMLU-Pro (fig:alpha-structure)",
+    "value": {
+      "up_to_0_85": {
+        "single_or_bare": 0.9881,
+        "bare_2of3_or_3of5": 0.9983,
+        "agreement_median_pp": [
+          91.35,
+          93.96
+        ]
+      },
+      "from_0_86_to_0_95": {
+        "unanimity": 0.6715,
+        "unanimity_2_to_4_models": 0.9352,
+        "fallback_median_at_0_86": 14.97,
+        "fallback_median_at_0_95": 47.79
+      },
+      "benchmark_alone_from_alpha": 0.96
+    }
+  },
+  "sec6.3_unanimity_independence_ratio": {
+    "where": "Section 6.3, fallback predicted under independence / realized, unanimity rules deployed on MMLU-Pro",
+    "value": {
+      "runs": 1381,
+      "median": 1.911,
+      "min": 1.202,
+      "max": 2.202
+    }
+  },
+  "sec6.3_explored_query_cost": {
+    "where": "Section 6.3, cost of an explored query / cost of a benchmark query",
+    "value": {
+      "mmlupro": 8.48,
+      "headlines": 2.69,
+      "agnews": 5.92,
+      "nqopen": 3.82
+    }
+  },
+  "sec6.3_cheapest_single_where_costlier": {
+    "where": "Section 6.3, share of runs deploying the cheapest single model where the certified median cost exceeds the cheaper fixed rule by more than 1%",
+    "value": {
+      "mmlupro 0.75": {
+        "model": "deepseek-v3.1-terminus",
+        "share": 0.005
+      },
+      "mmlupro 0.79": {
+        "model": "deepseek-v3.1-terminus",
+        "share": 0.02
+      },
+      "mmlupro 0.94": {
+        "model": "deepseek-v3.1-terminus",
+        "share": 0.0
+      },
+      "mmlupro 0.95": {
+        "model": "deepseek-v3.1-terminus",
+        "share": 0.0
+      },
+      "agnews 0.97": {
+        "model": "gemini-1.5-flash-8b",
+        "share": 0.0
+      },
+      "nqopen 0.73": {
+        "model": "nova-micro",
+        "share": 0.455
+      },
+      "nqopen 0.74": {
+        "model": "nova-micro",
+        "share": 0.095
+      },
+      "nqopen 0.75": {
+        "model": "nova-micro",
+        "share": 0.005
+      },
+      "nqopen 0.76": {
+        "model": "nova-micro",
+        "share": 0.0
+      },
+      "nqopen 0.97": {
+        "model": "nova-micro",
+        "share": 0.0
+      }
+    }
+  },
+  "sec6.3_certification_gap": {
+    "where": "Section 6.3, certification gap",
+    "value": {
+      "lcb_distance_at_cap_pp": {
+        "mmlupro": {
+          "at_85": 7.3,
+          "at_95": 5.66
+        },
+        "headlines": {
+          "at_85": 7.19,
+          "at_95": 5.57
+        },
+        "agnews": {
+          "at_85": 7.19,
+          "at_95": 5.57
+        },
+        "nqopen": {
+          "at_85": 6.97,
+          "at_95": 5.38
+        }
+      },
+      "cheapest_certified": {
+        "mmlupro": {
+          "runs": 6000,
+          "is_p_star": 0.0,
+          "within_2_percent_of_envelope": 0.9033,
+          "mean_cost_above_benchmark_from_alpha": 0.91
+        },
+        "headlines": {
+          "runs": 6000,
+          "is_p_star": 0.0477,
+          "within_2_percent_of_envelope": 0.8895,
+          "mean_cost_above_benchmark_from_alpha": 0.97
+        },
+        "agnews": {
+          "runs": 6000,
+          "is_p_star": 0.2513,
+          "within_2_percent_of_envelope": 0.8562,
+          "mean_cost_above_benchmark_from_alpha": 0.97
+        },
+        "nqopen": {
+          "runs": 6000,
+          "is_p_star": 0.1115,
+          "within_2_percent_of_envelope": 0.918,
+          "mean_cost_above_benchmark_from_alpha": 0.97
+        }
+      }
+    }
+  },
+  "sec6.4_counts": {
+    "where": "Section 6.4, matched cost over the four streams (tab:counts)",
+    "value": {
+      "pooled": {
+        "thrift_agreement": {
+          "runs": 24000,
+          "ahead": 0.8495,
+          "tied": 0.0494
+        },
+        "thrift_accuracy": {
+          "runs": 24000,
+          "ahead": 0.8296,
+          "tied": 0.046
+        },
+        "camvo_agreement": {
+          "runs": 24000,
+          "ahead": 0.8708,
+          "tied": 0.0004
+        },
+        "camvo_accuracy": {
+          "runs": 24000,
+          "ahead": 0.7337,
+          "tied": 0.0004
+        }
+      },
+      "median_difference_pp": {
+        "thrift_agreement": {
+          "mmlupro": 2.052,
+          "headlines": 1.666,
+          "agnews": 1.118,
+          "nqopen": 3.448
+        },
+        "thrift_accuracy": {
+          "mmlupro": 0.578,
+          "headlines": 0.212,
+          "agnews": 0.127,
+          "nqopen": 2.588
+        },
+        "camvo_agreement": {
+          "mmlupro": 6.205,
+          "headlines": 2.718,
+          "agnews": 0.924,
+          "nqopen": 6.984
+        },
+        "camvo_accuracy": {
+          "mmlupro": 2.04,
+          "headlines": 0.069,
+          "agnews": 0.22,
+          "nqopen": 5.184
+        }
+      }
+    }
+  },
+  "sec6.4_example_mmlupro_0.75": {
+    "where": "Section 6.4, MMLU-Pro at alpha = 0.75 (medians over the orders)",
+    "value": {
+      "certified_cost": 226.23,
+      "certified_agreement": 92.044,
+      "cost_for_this_agreement": {
+        "ThriftLLM": 461.4,
+        "CaMVo": 1739.02
+      }
+    }
+  },
+  "sec6.4_agnews_fallback_ensembles": {
+    "where": "Section 6.4, AG News 0.80 <= alpha <= 0.96",
+    "value": {
+      "runs": 3400,
+      "ahead_of_thriftllm": 0.9847,
+      "median_difference_pp": 1.56,
+      "subset_size_share": {
+        "1": 0.0362,
+        "2": 0.1362,
+        "3": 0.505,
+        "4": 0.215,
+        "5": 0.0985,
+        "6": 0.0085,
+        "7": 0.0006
+      },
+      "benchmark_alone": 0.0,
+      "median_fallback_pct": 5.07
+    }
+  },
+  "sec6.4_camvo_ceiling": {
+    "where": "Section 6.4, CaMVo's largest median agreement; certified above 95%",
+    "value": {
+      "mmlupro": {
+        "camvo_best_median_agreement": 92.727,
+        "camvo_chi": 0.999,
+        "camvo_k_min": 3,
+        "camvo_benchmark_queried": 0.943,
+        "certified_first_alpha_above_95": 0.86,
+        "certified_agreement": 95.78,
+        "certified_cost_ratio": 0.691
+      },
+      "nqopen": {
+        "camvo_best_median_agreement": 90.258,
+        "camvo_chi": 0.999,
+        "camvo_k_min": 3,
+        "camvo_benchmark_queried": 0.859,
+        "certified_first_alpha_above_95": 0.89,
+        "certified_agreement": 95.014,
+        "certified_cost_ratio": 0.523
+      }
+    }
+  },
+  "sec6.4_competitors_ahead": {
+    "where": "Section 6.4, targets at which ThriftLLM or CaMVo is ahead in most orders",
+    "value": {
+      "by_stream": {
+        "mmlupro": {
+          "0.90": {
+            "thrift": 0.625,
+            "exploration_share": 0.607
+          },
+          "0.91": {
+            "thrift": 0.895,
+            "exploration_share": 0.536
+          },
+          "0.92": {
+            "thrift": 0.78,
+            "exploration_share": 0.552
+          },
+          "0.93": {
+            "thrift": 0.985,
+            "exploration_share": 0.462
+          },
+          "0.94": {
+            "thrift": 0.88,
+            "exploration_share": 0.432
+          },
+          "0.95": {
+            "thrift": 0.565,
+            "exploration_share": 0.463
+          }
+        },
+        "agnews": {
+          "0.70": {
+            "camvo": 1.0,
+            "exploration_share": 0.929
+          },
+          "0.71": {
+            "camvo": 1.0,
+            "exploration_share": 0.929
+          },
+          "0.72": {
+            "camvo": 1.0,
+            "exploration_share": 0.929
+          },
+          "0.73": {
+            "camvo": 1.0,
+            "exploration_share": 0.929
+          },
+          "0.74": {
+            "camvo": 1.0,
+            "exploration_share": 0.929
+          },
+          "0.75": {
+            "camvo": 1.0,
+            "exploration_share": 0.929
+          },
+          "0.76": {
+            "camvo": 1.0,
+            "exploration_share": 0.929
+          },
+          "0.77": {
+            "camvo": 1.0,
+            "exploration_share": 0.87
+          },
+          "0.78": {
+            "camvo": 0.975,
+            "exploration_share": 0.87
+          },
+          "0.79": {
+            "camvo": 0.77,
+            "exploration_share": 0.87
+          }
+        },
+        "nqopen": {
+          "0.70": {
+            "thrift": 0.7,
+            "exploration_share": 0.867,
+            "camvo": 1.0
+          },
+          "0.71": {
+            "thrift": 0.95,
+            "exploration_share": 0.867,
+            "camvo": 0.99
+          },
+          "0.72": {
+            "thrift": 0.99,
+            "exploration_share": 0.887,
+            "camvo": 0.83
+          },
+          "0.73": {
+            "thrift": 1.0,
+            "exploration_share": 0.587
+          },
+          "0.74": {
+            "thrift": 0.955,
+            "exploration_share": 0.585
+          },
+          "0.75": {
+            "thrift": 0.64,
+            "exploration_share": 0.583
+          }
+        }
+      },
+      "mmlupro_0_90_to_0_95": {
+        "thrift_best_is_benchmark_after_1000": 0.9867,
+        "certified_m_tau_median": 2987.0,
+        "certified_m_tau_median_by_alpha": {
+          "0.9": 3585.0,
+          "0.91": 2987.0,
+          "0.92": 3585.0,
+          "0.93": 2987.0,
+          "0.94": 2987.0,
+          "0.95": 3585.0
+        }
+      }
+    }
+  },
+  "sec6.4_benchmark_error": {
+    "where": "Section 6.4, queries the benchmark model answers incorrectly (%)",
+    "value": {
+      "agnews": 9.97,
+      "headlines": 14.35
+    }
+  },
+  "sec6.4_simple": {
+    "where": "Section 6.4, algorithms without exploration (tab:simple)",
+    "value": {
+      "dominated_on_every_stream": {
+        "most accurate auxiliary model": true,
+        "bare majority of all auxiliary models": true
+      },
+      "unanimity_agreement_min": 99.728,
+      "unanimity_cost_ratio": [
+        1.156,
+        2.142
+      ],
+      "unanimity_fallback_pct_min": 50.44
+    }
+  },
+  "appD4_m1_failures": {
+    "where": "Appendix D.4, runs with m_1 = 250, 500 below the target",
     "value": {
       "mmlupro_m1=250": {
         "failures": 0,
@@ -474,11 +1449,19 @@
       "agnews_m1=500": {
         "failures": 0,
         "runs": 6000
+      },
+      "nqopen_m1=250": {
+        "failures": 0,
+        "runs": 6000
+      },
+      "nqopen_m1=500": {
+        "failures": 0,
+        "runs": 6000
       }
     }
   },
-  "appC3_m1_max_median_difference": {
-    "where": "Appendix C.3, max |median cost ratio, m_1 = 250 or 500, minus m_1 = 1,000|",
+  "appD4_m1_max_median_difference": {
+    "where": "Appendix D.4, max |median cost ratio, m_1 = 250 or 500, minus m_1 = 1,000|",
     "value": {
       "mmlupro": {
         "value": 0.1121,
@@ -494,11 +1477,16 @@
         "value": 0.0738,
         "alpha": 0.98,
         "m1": 250
+      },
+      "nqopen": {
+        "value": 0.0842,
+        "alpha": 0.73,
+        "m1": 500
       }
     }
   },
-  "appC3_long_stream": {
-    "where": "Appendix C.3 and Section 6.4, T = 500,000",
+  "appD4_long_stream": {
+    "where": "Appendix D.4, T = 500,000",
     "value": {
       "failures": 0,
       "runs": 1800,
@@ -521,8 +1509,8 @@
       }
     }
   },
-  "appC1_frontier_ratio_mmlupro": {
-    "where": "Appendix C.1 and tab:frontier, cost ratio synthetic / real, MMLU-Pro",
+  "appD1_frontier_ratio_mmlupro": {
+    "where": "Appendix D.1 and tab:frontier, cost ratio synthetic / real, MMLU-Pro",
     "value": {
       "76.0-87.6% away from the steps": {
         "min": 0.763,
@@ -544,8 +1532,8 @@
       }
     }
   },
-  "appC1_frontier_ratio_headlines": {
-    "where": "Appendix C.1 and tab:frontier, cost ratio synthetic / real, Headlines",
+  "appD1_frontier_ratio_headlines": {
+    "where": "Appendix D.1 and tab:frontier, cost ratio synthetic / real, Headlines",
     "value": {
       "up to 84.2%": {
         "min": 1.0,
@@ -575,8 +1563,8 @@
       }
     }
   },
-  "appC1_frontier_ratio_agnews": {
-    "where": "Appendix C.1 and tab:frontier, cost ratio synthetic / real, AG News",
+  "appD1_frontier_ratio_agnews": {
+    "where": "Appendix D.1 and tab:frontier, cost ratio synthetic / real, AG News",
     "value": {
       "up to 86.4%": {
         "min": 1.0,
@@ -606,16 +1594,26 @@
       }
     }
   },
-  "appC1_top_end_accuracy_gap": {
-    "where": "Appendix C.1, real Pareto pipelines above 87.6%: real minus synthetic accuracy",
+  "appD1_frontier_ratio_nqopen": {
+    "where": "Appendix D.1 and tab:frontier, cost ratio synthetic / real, Natural Questions",
+    "value": {
+      "all levels": {
+        "min": 0.752,
+        "max": 1.421,
+        "levels": 71
+      }
+    }
+  },
+  "appD1_top_end_accuracy_gap": {
+    "where": "Appendix D.1, real Pareto ensembles above 87.6%: real minus synthetic accuracy",
     "value": {
       "pipelines": 8,
       "min_pp": 0.322,
       "max_pp": 0.896
     }
   },
-  "appC2_camvo_kmin3_cost_factor": {
-    "where": "Appendix C.2, fig:camvo-knob caption, k_min = 3: max / min CaMVo cost",
+  "appD3_camvo_kmin3_cost_factor": {
+    "where": "Appendix D.3, fig:camvo-knob caption, k_min = 3: max / min CaMVo cost",
     "value": {
       "headlines": 88.1,
       "agnews": 51.71

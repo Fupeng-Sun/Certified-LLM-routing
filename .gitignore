@@ -15,3 +15,6 @@ results/*/thriftllm/all_pipelines_full_stream.csv
 # rebuilt with data/build_further.py; the sentence embeddings are recomputed on the first run.
 data/raw/further/sprout_*
 data/cache/minilm_further_*
+# Logs of long runs; batch ids of the frontier judge (freetext/frontier_judge.py --submit)
+*.log
+data/raw/freetext/frontier_judge_*_batch.txt

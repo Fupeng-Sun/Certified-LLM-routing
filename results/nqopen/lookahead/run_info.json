@@ -1,0 +1,8 @@
+{
+  "dataset": "nqopen",
+  "invalid_can_form_consensus": false,
+  "num_pipelines": 131073,
+  "seconds_context": 1.8,
+  "seconds_total": 5.2,
+  "numba_threads": null
+}

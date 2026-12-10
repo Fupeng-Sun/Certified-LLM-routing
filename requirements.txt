@@ -16,3 +16,5 @@ transformers==4.57.6
 torch==2.8.0
 # Only needed to rebuild data/raw/further/ with data/build_further.py (reads parquet files):
 pyarrow==17.0.0
+# The scripts in freetext/ need no further package, except freetext/frontier_judge.py (the frontier
+# judge, not needed to rebuild the data), which needs Python >= 3.10 and the package anthropic.

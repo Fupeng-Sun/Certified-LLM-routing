@@ -1,0 +1,33 @@
+dataset,model,cv_auc
+real questions,Llama-3.1-8B-Instruct-Turbo,0.5910242033894325
+real questions,Llama-3.3-70B-Instruct-Turbo,0.5733476291919947
+real questions,Qwen2.5-72B-Instruct-Turbo,0.5601939793630677
+real questions,Qwen2.5-7B-Instruct-Turbo,0.5138232029043754
+real questions,deepseek-v3,0.6006511446318364
+real questions,gemini-1.5-flash-002,0.4919747867341172
+real questions,gemini-1.5-pro-002,0.6318378577350889
+real questions,gemini-2.0-flash,0.6637066666666666
+real questions,gemma-2-9b-it,0.5714688071340778
+real questions,gpt-4o-2024-08-06,0.6608846265620458
+real questions,gpt-4o-mini,0.613644009567804
+real questions,jamba-1.5-mini,0.5528268832616658
+real questions,mistral-nemo,0.5711479743618711
+real questions,nova-lite,0.5701851160614748
+real questions,nova-micro,0.5172687332701548
+real questions,nova-pro,0.5925171769795912
+synthetic (matched donors),Llama-3.1-8B-Instruct-Turbo,0.6136340774499398
+synthetic (matched donors),Llama-3.3-70B-Instruct-Turbo,0.6218487707273425
+synthetic (matched donors),Qwen2.5-72B-Instruct-Turbo,0.5978328054059762
+synthetic (matched donors),Qwen2.5-7B-Instruct-Turbo,0.5509593999210421
+synthetic (matched donors),deepseek-v3,0.5940155755767185
+synthetic (matched donors),gemini-1.5-flash-002,0.6113371778647032
+synthetic (matched donors),gemini-1.5-pro-002,0.6148906229585684
+synthetic (matched donors),gemini-2.0-flash,0.6313728629995043
+synthetic (matched donors),gemma-2-9b-it,0.6361139002339316
+synthetic (matched donors),gpt-4o-2024-08-06,0.5585921036243617
+synthetic (matched donors),gpt-4o-mini,0.5959859374196139
+synthetic (matched donors),jamba-1.5-mini,0.5748697341425064
+synthetic (matched donors),mistral-nemo,0.628686831349922
+synthetic (matched donors),nova-lite,0.5511532395689522
+synthetic (matched donors),nova-micro,0.5846581168928917
+synthetic (matched donors),nova-pro,0.5548328410614094
