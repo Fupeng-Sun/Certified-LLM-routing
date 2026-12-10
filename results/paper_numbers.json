@@ -248,7 +248,10 @@
         "shortfall_pp": 1.9,
         "cost_predicted": 7.25,
         "cost_realized": 9.55,
-        "cheapest_feasible": 17.55
+        "cheapest_feasible": 17.55,
+        "overstatement_pp": 11.81,
+        "mean_overstatement_pp": 5.79,
+        "ratio_to_mean": 2.041
       },
       "headlines": {
         "team": 3,
@@ -259,7 +262,10 @@
         "shortfall_pp": 0.25,
         "cost_predicted": 2.01,
         "cost_realized": 1.1,
-        "cheapest_feasible": 1.77
+        "cheapest_feasible": 1.77,
+        "overstatement_pp": 11.69,
+        "mean_overstatement_pp": 8.73,
+        "ratio_to_mean": 1.339
       },
       "agnews": {
         "team": 3,
@@ -270,7 +276,10 @@
         "shortfall_pp": 1.355,
         "cost_predicted": 1.75,
         "cost_realized": 1.21,
-        "cheapest_feasible": 6.3
+        "cheapest_feasible": 6.3,
+        "overstatement_pp": 9.56,
+        "mean_overstatement_pp": 6.59,
+        "ratio_to_mean": 1.45
       },
       "nqopen": {
         "team": 3,
@@ -281,7 +290,10 @@
         "shortfall_pp": 5.0,
         "cost_predicted": 0.82,
         "cost_realized": 0.8,
-        "cheapest_feasible": 3.26
+        "cheapest_feasible": 3.26,
+        "overstatement_pp": 10.96,
+        "mean_overstatement_pp": 6.0,
+        "ratio_to_mean": 1.827
       }
     }
   },
