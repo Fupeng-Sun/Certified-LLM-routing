@@ -203,6 +203,78 @@
       }
     }
   },
+  "appA_agreement": {
+    "where": "Appendix A, agreement: selections under independence applied to agreement",
+    "value": {
+      "mmlupro": {
+        "missed_targets": [
+          0.92,
+          0.93,
+          0.94,
+          0.95,
+          0.96,
+          0.97,
+          0.98,
+          0.99
+        ],
+        "high_target_team": 3,
+        "high_target_threshold": 2,
+        "high_target_predicted": 99.076,
+        "high_target_realized": 91.8,
+        "max_pred_team": 9,
+        "max_pred_threshold": 9
+      },
+      "headlines": {
+        "missed_targets": [
+          0.93,
+          0.94,
+          0.95,
+          0.96,
+          0.97,
+          0.98,
+          0.99
+        ],
+        "high_target_team": 3,
+        "high_target_threshold": 2,
+        "high_target_predicted": 99.069,
+        "high_target_realized": 91.92,
+        "max_pred_team": 12,
+        "max_pred_threshold": 12
+      },
+      "agnews": {
+        "missed_targets": [
+          0.97,
+          0.98,
+          0.99
+        ],
+        "high_target_team": 3,
+        "high_target_threshold": 2,
+        "high_target_predicted": 99.742,
+        "high_target_realized": 96.224,
+        "max_pred_team": 9,
+        "max_pred_threshold": 9
+      },
+      "nqopen": {
+        "missed_targets": [
+          0.91,
+          0.92,
+          0.93,
+          0.94,
+          0.95,
+          0.96,
+          0.97,
+          0.98,
+          0.99
+        ],
+        "high_target_team": 3,
+        "high_target_threshold": 2,
+        "high_target_predicted": 99.569,
+        "high_target_realized": 90.4,
+        "max_pred_team": 8,
+        "max_pred_threshold": 8
+      }
+    }
+  },
   "sec6.3_selection": {
     "where": "Section 6.3, regret decomposition over the 200 orders x 30 targets",
     "value": {
