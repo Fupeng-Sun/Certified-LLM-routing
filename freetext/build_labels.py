@@ -1,20 +1,10 @@
-"""Turns the free-text answers into the long format of the classification tasks.
+"""Encode NQ for the LETTER generator, retaining raw answers for real-data votes.
 
-For each question, the answers are grouped into labels:
-  * the benchmark's label: the answer of GPT-4o and every auxiliary answer that the
-    algorithm's judge (Claude Haiku 5.5) finds to mean the same thing;
-  * the remaining answers, in the order of the price of their models, join the label of the
-    first earlier answer that the small judge (Qwen3.5-9B) finds to mean the same thing, or
-    open a new label;
-  * an empty answer is invalid.
-The true label is the benchmark's label if the reference judge (Claude Opus 5.5) finds the
-benchmark answer correct, otherwise the label with the most answers that Opus finds correct,
-otherwise a label that no model gave. Labels are mapped to letters by a random permutation
-of 26 letters per question, so that the letters carry no information.
-Every auxiliary call is charged one call of the small judge (SMALL_JUDGE_COST).
-
-Writes data/raw/freetext/nqopen_16models_long.csv.gz and prints how well the labels
-reproduce the judgments.
+All Opus-correct answers receive the correct letter. Valid wrong answers are grouped
+by the small judge in fixed list-price order, separately from correct answers. Letters
+are permuted per question. This transitive coding is only a generator approximation:
+real votes use freetext.judging and never these letters. Costs contain model calls only;
+judges are charged by the vote/exploration routines. No model or API is called.
 """
 import gzip, io, json, sys
 from pathlib import Path
@@ -45,9 +35,8 @@ NAME = {  # HELM name -> model name, family (provider line), provider
     "ai21_jamba-1.5-mini": ("jamba-1.5-mini", "Jamba", "AI21"),
 }
 OUT = RAW.parent / "nqopen_16models_long.csv.gz"
-# one call of the small judge per auxiliary answer (93 tokens of Qwen3.5-9B, priced like the
-# 7-9B models of the pool at $0.30 per million tokens): part of the cost of every auxiliary call
-SMALL_JUDGE_COST = 2.81e-5
+# Price of one unequal comparison, exported for callers of the earlier script.
+SMALL_JUDGE_COST = 2.81e-5  # compatibility export; no longer added to model costs
 
 
 def main():
@@ -55,7 +44,7 @@ def main():
     models = [m for m in models if m not in DROP]
     aux = [m for m in models if m != BENCHMARK]
     inst = load_instances()
-    H, O = load_judge("claude-haiku-5-5"), load_judge("claude-opus-5-5")
+    O = load_judge("claude-opus-5-5")
     small = {}
     for line in open(RAW.parent / "small_judge_qwen3.5_9b.jsonl"):
         r = json.loads(line)
@@ -69,20 +58,23 @@ def main():
         ot = s["num_output_tokens"] or max(1, len(A[i][m]) / 4)
         return (s["num_prompt_tokens"] * PRICE[m][0] + ot * PRICE[m][1]) / 1e6
 
-    order = sorted(aux, key=lambda m: np.mean([cost(i, m) for i in ids]))
+    # Same nominal list-price order as sequential execution (including the benchmark
+    # here only to provide a generator label for its wrong answers).
+    order = sorted(models, key=lambda m: (1900 * PRICE[m][0] + 6 * PRICE[m][1], NAME[m][0]))
     rng = np.random.default_rng(2026)
     rows = []
     n_multi_correct = n_unseen = acc_lab = acc_opus = 0
     for q, i in enumerate(ids):
         nb = normalize(A[i][BENCHMARK])
-        label = {BENCHMARK: 0}
+        label = {}
         reps = []  # (label index, normalized representative) of the labels other than 0
         for m in order:
             n = normalize(A[i][m])
             if not n:
                 label[m] = None
                 continue
-            if n == nb or H[i]["answers"].get(n, {}).get("same"):
+            opus_ok = O[i]["benchmark_correct"] if n == nb else O[i]["answers"][n]["correct"]
+            if opus_ok:
                 label[m] = 0
                 continue
             for li, r in reps:
@@ -98,16 +90,8 @@ def main():
             if not n:
                 return False
             return O[i]["benchmark_correct"] if n == nb else O[i]["answers"][n]["correct"]
-        n_labels = len(reps) + 1
-        if O[i]["benchmark_correct"]:
-            gt = 0
-        else:
-            votes = np.zeros(n_labels)
-            for m in aux:
-                if label[m] is not None and opus_correct(m):
-                    votes[label[m]] += 1
-            gt = int(votes.argmax()) if votes.max() > 0 else n_labels
-            n_unseen += votes.max() == 0
+        gt = 0
+        n_unseen += not any(opus_correct(m) for m in models)
         correct_labels = {label[m] for m in models if label[m] is not None and opus_correct(m)}
         n_multi_correct += len(correct_labels) > 1
         perm = rng.permutation(26)
@@ -123,7 +107,7 @@ def main():
                              raw_answer=A[i][m], is_correct=ok, is_invalid=int(label[m] is None),
                              prompt_tokens=S[i][m]["num_prompt_tokens"],
                              completion_tokens=S[i][m]["num_output_tokens"] or None,
-                             total_cost_usd=cost(i, m) + (SMALL_JUDGE_COST if m != BENCHMARK else 0.0),
+                             total_cost_usd=cost(i, m),
                              helm_instance_id=i))
     df = pd.DataFrame(rows)
     buf = io.BytesIO()

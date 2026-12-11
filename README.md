@@ -5,7 +5,7 @@ Code that reproduces the figures, tables and numbers of the numerical parts of
 > F. Sun, Z. Liu, W. Wiesemann. *Strength in Numbers? Cost-Optimal LLM Ensembles under Correlated
 > Errors.*
 
-Everything is in one notebook, `LLM_ensemble_paper.ipynb`, organized in the order of the paper.
+The experiments are organized in `LLM_ensemble_paper.ipynb` in the order of the paper. The NQ vote and cost helpers are in `freetext/judging.py`.
 
 | Notebook section | Paper | Main outputs |
 |---|---|---|
@@ -96,7 +96,7 @@ time it runs, and Section 14 writes streams of up to 1,000,000 queries (about 14
 Columns include the query text, the model's answer (`predicted_option`, `INVALID` when no answer
 could be read), correctness, invalid flag and the realized cost in US dollars
 (`total_cost_usd`). On Natural Questions, `predicted_option` is a letter that codes which answers
-to the question are the same (see "The free-text task" below) and `raw_answer` is the model's text.
+are used by the generator (see "The free-text task" below); real votes use `raw_answer` and the recorded pairwise judgments. Model costs exclude judges.
 
 ### Sources of the responses
 
@@ -183,16 +183,48 @@ the primary record of these runs, and the script starts from it.
 | `frontier_judge_claude-haiku-5-5_cli.jsonl`, `frontier_judge_claude-opus-5-5_cli.jsonl` | for every question and distinct answer, whether the frontier judge (Claude Haiku 5.5 and Claude Opus 5.5) finds that it means the same as the answer of GPT-4o and whether it is correct, with the token counts | `freetext/frontier_judge.py --cli` (Claude Code CLI) |
 | `nqopen_16models_long.csv.gz` | the sixteen models used in the paper (three of the nineteen, `DROP` in `build_labels.py`, are not used), with the answers coded by letters and the cost of every call | `freetext/build_labels.py` |
 
-The algorithms use only the decisions of Claude Haiku 5.5 on whether an answer means the same as
-the benchmark answer (charged on every explored query, `explore_extra_cost` in `DATASETS`); the
-decisions of Claude Opus 5.5 determine only the correct answers, which no algorithm observes.
-`freetext/evaluate.py` prints how often the judges agree and how accurate every model is.
+Real Natural Questions votes use `freetext/judging.py`. Each ensemble groups only its members,
+in the same fixed list-price order as sequential execution. An answer joins the earliest group
+whose first answer the small judge accepts. The ensemble returns that first answer when its group
+reaches the threshold, and falls back when no group can reach it. Haiku judges the returned answer's
+agreement with GPT-4o; Opus judges its correctness for evaluation. Neither decision is inferred
+from a global partition. Normalized-identical answers compare for free; each visited comparison
+of unequal, nonempty answers costs `$0.0000281`. Empty answers abstain.
+
+The generator requires transitive letters. `build_labels.py` therefore gives every Opus-correct
+answer the correct letter, groups the valid wrong answers separately with the small judge in
+fixed list-price order, and permutes the letters per question. This coding is a generator
+approximation only. Synthetic letters use equality as a transitive judge, and correctness and
+agreement on synthetic streams use equality with the correct and benchmark letters. Fidelity
+compares these synthetic outcomes with the real per-ensemble judgments. Real marginal correctness
+is exactly Opus correctness, including when two correct texts mean different things.
+
+The long CSV stores bare model costs. On NQ, the certified algorithm, ThriftLLM, CaMVo and simple
+procedures add the paid comparisons actually visited while grouping their called answers, stopping
+when their own execution stops. ThriftLLM groups in its confidence order and CaMVo in its selected
+member order; their original weighted votes are retained. ThriftLLM charges comparison costs to
+its remaining budget once each answer arrives, so the last paid comparisons can exceed the
+remaining budget and prevent further model calls. Its selection budget uses estimated model costs.
+CaMVo's subset search likewise minimizes model costs, and its reported cost includes its vote's
+judges. Its self-supervised updates need no agreement judge.
+
+Full observation pays all models, every unordered pair of candidate models with unequal valid
+answers, and the recorded batched Haiku charge `$0.00039` per explored question. Repeated pairs of
+distinct text across different candidate-model pairs are charged separately; normalized-identical
+pairs are free. Haiku's price is per batched query, rather than a per-candidate price. Opus is used
+only to prepare/evaluate data, and no procedure observes its correctness decisions.
+`freetext/evaluate.py` evaluates the paper's sixteen-model pool with these real votes.
+
+Saved NQ results produced with the old partition/charges are stale until the NQ stages are rerun.
+Other tasks and their conventions are unchanged. Rebuild the notebook after editing stages with
+`python build/build_notebook.py`. An offline smoke/regression check is
+`python -m freetext.test_judging`; it does not call a model or run long experiments.
 
 To check or rebuild the files (from the repository root):
 
 ```bash
 python freetext/download_helm.py --check   # downloads the 21 HELM files and compares them byte by byte
-python freetext/build_labels.py            # rewrites nqopen_16models_long.csv.gz (byte-identical)
+python freetext/build_labels.py            # deterministic generator coding and bare model costs
 ```
 
 The judges are model calls and cannot be repeated exactly; their outputs in `data/raw/freetext/`
@@ -322,7 +354,7 @@ numbers downstream can differ slightly.
 
 The four tasks are treated identically:
 
-- one generator (Section 3) writes all four streams;
+- one generator (Section 3) writes all four streams; the NQ real-data vote uses recorded pairwise judges, and its synthetic letters use an equality judge;
 - an invalid response is a vote for no answer everywhere (`invalid_can_form_consensus = False`);
 - CaMVo's text donors are drawn from the real queries.
 
