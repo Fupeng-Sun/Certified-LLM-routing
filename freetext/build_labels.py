@@ -1,8 +1,14 @@
 """Encode NQ for the LETTER generator, retaining raw answers for real-data votes.
 
-All Opus-correct answers receive the correct letter. Valid wrong answers are grouped
-by the small judge in fixed list-price order, separately from correct answers. Letters
-are permuted per question. This transitive coding is only a generator approximation:
+The benchmark answer and every candidate answer that the judge of the agreement (Claude
+Haiku 5.5, agreement_judge.py) finds to give the same answer form the benchmark's letter, so
+that a synthetic answer agrees with the benchmark exactly when the judge of the agreement says
+so on the real question. The remaining valid answers are grouped by the judge in the vote
+(Qwen3.5-9B) in fixed list-price order (first-representative rule). The correct letter is the
+benchmark's if the reference judge (Claude Opus 5.5) finds the benchmark answer correct,
+otherwise the letter with the most Opus-correct answers, otherwise a letter no model gives;
+answers that are correct but give a different answer than the correct letter count as wrong.
+Letters are permuted per question. This transitive coding is only a generator approximation:
 real votes use freetext.judging and never these letters. Costs contain model calls only;
 judges are charged by the vote/exploration routines. No model or API is called.
 """
@@ -45,6 +51,10 @@ def main():
     aux = [m for m in models if m != BENCHMARK]
     inst = load_instances()
     O = load_judge("claude-opus-5-5")
+    H = {}
+    for line in open(RAW.parent / "agreement_judge_claude-haiku-5-5_cli.jsonl"):
+        r = json.loads(line)
+        H[r["id"]] = r
     small = {}
     for line in open(RAW.parent / "small_judge_qwen3.5_9b.jsonl"):
         r = json.loads(line)
@@ -73,8 +83,7 @@ def main():
             if not n:
                 label[m] = None
                 continue
-            opus_ok = O[i]["benchmark_correct"] if n == nb else O[i]["answers"][n]["correct"]
-            if opus_ok:
+            if n == nb or H[i]["answers"][n]["same"]:
                 label[m] = 0
                 continue
             for li, r in reps:
@@ -90,8 +99,16 @@ def main():
             if not n:
                 return False
             return O[i]["benchmark_correct"] if n == nb else O[i]["answers"][n]["correct"]
-        gt = 0
-        n_unseen += not any(opus_correct(m) for m in models)
+        n_labels = len(reps) + 1
+        if O[i]["benchmark_correct"]:
+            gt = 0
+        else:
+            votes = np.zeros(n_labels)
+            for m in models:
+                if label[m] is not None and opus_correct(m):
+                    votes[label[m]] += 1
+            gt = int(votes.argmax()) if votes.max() > 0 else n_labels
+            n_unseen += votes.max() == 0
         correct_labels = {label[m] for m in models if label[m] is not None and opus_correct(m)}
         n_multi_correct += len(correct_labels) > 1
         perm = rng.permutation(26)

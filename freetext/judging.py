@@ -16,7 +16,7 @@ from numba import njit, prange
 from freetext.common import RAW, normalize
 
 SMALL_JUDGE_COST = 2.81e-5
-HAIKU_QUERY_COST = 0.00039  # recorded batched judgment of all candidates vs benchmark
+HAIKU_QUERY_COST = 0.00031  # judge of the agreement (agreement_judge.py): about 780 input and 470 output tokens of Claude Haiku 5.5 per query
 
 
 @lru_cache(maxsize=8)
@@ -37,7 +37,7 @@ def load_real(models=None, queries=None):
     for t, row in enumerate(texts):
         ids = {v: j for j, v in enumerate(dict.fromkeys(v for v in row if v))}
         codes[t] = [ids.get(v, -1) for v in row]
-    H = _records(str(RAW.parent / 'frontier_judge_claude-haiku-5-5_cli.jsonl'))
+    H = _records(str(RAW.parent / 'agreement_judge_claude-haiku-5-5_cli.jsonl'))
     O = _records(str(RAW.parent / 'frontier_judge_claude-opus-5-5_cli.jsonl'))
     small = {(r['id'], r['a'], r['b']): bool(r['same']) for r in
              (json.loads(s) for s in open(RAW.parent / 'small_judge_qwen3.5_9b.jsonl'))}
