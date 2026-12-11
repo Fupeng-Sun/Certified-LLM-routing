@@ -24,10 +24,10 @@
  "delta_hat_max": 3.927330846601965,
  "TV_ncorrect": 0.03742,
  "timing": {
-  "fit_s": 5.557072877883911,
-  "generate_syn_csv_noinv_s": 1.6410539150238037,
-  "generate_syn_csv_s": 1.6399648189544678,
-  "nu_sweep_s": 62.921873807907104,
-  "total_s": 71.91868185997009
+  "fit_s": 5.602081060409546,
+  "generate_syn_csv_noinv_s": 1.6796181201934814,
+  "generate_syn_csv_s": 1.6885230541229248,
+  "nu_sweep_s": 59.56876301765442,
+  "total_s": 68.70629620552063
  }
 }

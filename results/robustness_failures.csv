@@ -1,9 +1,9 @@
 ds,variant,orders,runs,failures,max_freq,min_margin_pp
-mmlupro,certified_empirical_m1=1000,200,6000,0,0.0,3.8020000000000054
-mmlupro,certified_bounds_m1=1000,200,6000,0,0.0,3.182000000000007
-mmlupro,certified_empirical_m1=250,200,6000,0,0.0,3.710000000000002
+mmlupro,certified_empirical_m1=1000,200,6000,0,0.0,3.648000000000007
+mmlupro,certified_bounds_m1=1000,200,6000,0,0.0,3.2140000000000057
+mmlupro,certified_empirical_m1=250,200,6000,0,0.0,3.642000000000001
 mmlupro,fixed_etc_m1,200,6000,0,0.0,11.253999999999998
-mmlupro,fixed_etc_mdag,200,6000,0,0.0,2.8000000000000025
+mmlupro,fixed_etc_mdag,200,6000,0,0.0,2.829999999999999
 headlines,certified_empirical_m1=1000,200,6000,0,0.0,3.1220000000000026
 headlines,certified_bounds_m1=1000,200,6000,0,0.0,3.1220000000000026
 headlines,certified_empirical_m1=250,200,6000,0,0.0,3.200000000000003

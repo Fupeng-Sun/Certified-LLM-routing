@@ -102,13 +102,13 @@ MMLUPRO_MODELS = [
 ]
 
 # Per-token API prices used for the costs of the six small models (US dollars per million input
-# and output tokens; prices of hosted API providers, March 2026; Qwen3-4B counted as free).
+# and output tokens; prices of hosted API providers, March 2026; Qwen3-4B at the OpenRouter rate of December 2026).
 # build/stages/00_setup.py has a different price table (PRICES_MMLUPRO); it only orders the models
 # for sequential execution and does not enter the costs in data/raw/.
 SMALL_MODEL_PRICES = {
     "llama-3.2-3b-instruct": (0.06, 0.06),
     "phi-4-mini-instruct": (0.075, 0.30),
-    "qwen3-4b": (0.00, 0.00),
+    "qwen3-4b": (0.0715, 0.273),
     "gemma-3-4b-it": (0.04, 0.08),
     "ministral-3-8b-instruct": (0.15, 0.15),
     "qwen3-8b": (0.05, 0.40),

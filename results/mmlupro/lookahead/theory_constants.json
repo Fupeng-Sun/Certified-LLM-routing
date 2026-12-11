@@ -5,10 +5,10 @@
   "D_T": 25.494319359462516,
   "m_dagger": 3995,
   "Gamma_T": 0.17239697936993692,
-  "C_all": 0.6820117600000002,
-  "regret_bound_usd": 8358.842679340947,
-  "regret_bound_explicit_usd": 8517.422790593962,
+  "C_all": 0.6833312470000001,
+  "regret_bound_usd": 8375.014518152693,
+  "regret_bound_explicit_usd": 8533.901434079073,
   "benchmark_alone_usd": 602.0437387500001,
-  "T_bound_below_benchmark": 75319168.2490401,
+  "T_bound_below_benchmark": 75745427.79401843,
   "m_Delta_at_Delta_1": 72851
 }

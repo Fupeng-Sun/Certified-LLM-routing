@@ -2,7 +2,7 @@
   "dataset": "mmlupro",
   "invalid_can_form_consensus": false,
   "num_pipelines": 1245185,
-  "seconds_context": 7.6,
-  "seconds_total": 40.3,
-  "numba_threads": 12
+  "seconds_context": 9.4,
+  "seconds_total": 54.4,
+  "numba_threads": 8
 }

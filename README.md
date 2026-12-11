@@ -11,15 +11,15 @@ Everything is in one notebook, `LLM_ensemble_paper.ipynb`, organized in the orde
 |---|---|---|
 | 1. Setup | | paths, per-data-set settings (`DATASETS`), stage switches (`RUN`) |
 | 2. The independence assumption on MMLU-Pro | Sections 3.2-3.3: `fig:dependence19`, `fig:pareto-indep`; Appendix A.1: `tab:models`, `tab:frontiers` | `results/mmlupro/fallacy/`, `tables/models_mmlupro.tex`, `tables/frontiers_mmlupro.tex` |
-| 3. The generator | Section 6.1, Appendix D.1: `tab:estimation` | `data/synthetic/*.csv`, `results/<ds>/generator/` |
-| 4. Validation of the generator | Appendix D.1: `fig:fidelity`, `fig:gen-dependence`, `fig:gen-gaps`, `tab:frontier`, `tab:fidelity-summary` | `results/<ds>/validation/` |
-| 5. The certified lookahead algorithm | Appendix D.5: `tab:alpha-structure`; Section 5.5: the constants of the bounds | `results/<ds>/lookahead/` (constants in `theory_constants.json`), `tables/alpha_structure_<ds>.tex` |
-| 6. ThriftLLM and the hindsight envelope | Section 6.4: the envelope in `fig:comparison`; Appendix D.3 | `results/<ds>/thriftllm/` |
-| 7. CaMVo and the comparison on one order | Appendix D.3: `fig:camvo-knob`, `fig:embedding` | `results/<ds>/camvo/` |
-| 8. Summary tables | Section 6.4: `tab:counts`; Appendix D.5: `tab:matched-all`; comparison supplement: `tab:camvo-grid` | `tables/*.tex` |
+| 3. The generator | Section 6.1, Appendix D.1.2: `tab:estimation` | `data/synthetic/*.csv`, `results/<ds>/generator/` |
+| 4. Validation of the generator | Appendix D.1.2: `fig:fidelity`, `tab:fidelity-summary` (further validation below, "The generator: details not in the paper") | `results/<ds>/validation/` |
+| 5. The certified lookahead algorithm | full tables below: `tables/alpha_structure_<ds>.tex`; Section 5.5: the constants of the bounds | `results/<ds>/lookahead/` (constants in `theory_constants.json`), `tables/alpha_structure_<ds>.tex` |
+| 6. ThriftLLM and the hindsight envelope | Section 6.4: the envelope in `fig:comparison`; Appendix D.2 | `results/<ds>/thriftllm/` |
+| 7. CaMVo and the comparison on one order | Appendix D.2: `fig:camvo-knob`, `fig:embedding` | `results/<ds>/camvo/` |
+| 8. Summary tables | Section 6.4: `tab:counts`; full tables below: `tables/matched_cost_all.tex`; comparison supplement: `tab:camvo-grid` | `tables/*.tex` |
 | 9. Export to the paper | | copies the figures and tables into the Overleaf project |
-| 10. Robustness: random orders, fixed explore-then-commit, simple baselines | Section 6.3: `fig:alpha-structure`, `fig:robustness`; Appendix D.4: `tab:simple`, `fig:m1` | `results/<ds>/robustness/`, `figures/robustness/`, `figures/mmlupro/robustness/`, `tables/robustness_*.tex` |
-| 11. Longer streams | Appendix D.4: `tab:long-stream` | `results/mmlupro/long_stream/`, `tables/long_stream_mmlupro.tex` |
+| 10. Robustness: random orders, fixed explore-then-commit, simple baselines | Section 6.3: `fig:alpha-structure`, `fig:robustness`; Appendix D.3: `tab:simple`, `fig:m1` | `results/<ds>/robustness/`, `figures/robustness/`, `figures/mmlupro/robustness/`, `tables/robustness_*.tex` |
+| 11. Longer streams | not in the paper (a stream of 500,000 MMLU-Pro queries) | `results/mmlupro/long_stream/`, `tables/long_stream_mmlupro.tex` |
 | 12. Further numbers quoted in the paper | Sections 3, 6.3 and 6.4, Appendix D: numbers derived from the saved results | `results/paper_numbers.json` |
 | 13. The independence assumption on further data sets | Section 3.2: `tab:further`; Appendix A.2: `tab:further-app` | `results/further/independence_further.csv`, `tables/further_main.tex`, `tables/further_appendix.tex` |
 | 14. Regret as a function of the length of the stream | Section 6.3: `fig:scaling` | `results/<ds>/scaling/`, `figures/scaling/scaling.png` |
@@ -110,7 +110,8 @@ to the question are the same (see "The free-text task" below) and `raw_answer` i
   than the scores in the release.
 - **MMLU-Pro, six small models** (Llama-3.2-3B-Instruct, Phi-4-mini-instruct, Qwen3-4B, Gemma-3-4B-it,
   Ministral-3-8B-Instruct, Qwen3-8B): answered the same questions in our own runs; their costs are the
-  token counts priced at the per-token rates of public API providers.
+  token counts priced at the per-token rates of hosted API providers (Qwen3-4B at the OpenRouter rate
+  of December 2026, $0.0715 / $0.273 per million input / output tokens).
 - **Headlines and AG News**: the models of 2023 (J1-Large, J1-Grande, fairseq GPT-13B) from release
   0.0.1 of FrugalGPT (L. Chen, M. Zaharia, J. Zou, *FrugalGPT: How to Use Large Language Models While
   Reducing Cost and Improving Performance*, TMLR 2024; <https://github.com/stanford-futuredata/FrugalGPT>,
@@ -170,7 +171,7 @@ DataHolder files. Answers are mapped to the labels A-D, the eighteen models are 
 Qwen3-8B) come from our own local runs. The inference software and its settings were not recorded. `data/source/mmlupro_small_models.csv.gz` is therefore
 the primary record of these runs, and the script starts from it.
 
-### The free-text task: Natural Questions (paper Appendix D.2, `app:freetext`)
+### The free-text task: Natural Questions (paper Appendix D.1.1, `app:freetext`)
 
 `data/raw/freetext/` holds everything from which `nqopen_16models_long.csv.gz` is built, and
 `freetext/` the scripts:
@@ -202,6 +203,82 @@ or the Claude Code CLI, and a credential. Both resume from their output files. N
 passages and reference answers in these files; the HELM code is released under the Apache License
 2.0. Please cite both together with our paper when you use the data.
 
+### The generator: details not in the paper (notebook Sections 3-4; paper Appendix D.1.2, `app:gen`)
+
+The paper (Appendix D.1.2) states the model, the fit and the validation in brief. The details below
+complete it; the code is in Sections 3 (model and fit) and 4 (validation) of the notebook.
+
+**Families.** On MMLU-Pro, the families with more than one member are DeepSeek (three models),
+Gemini (two), OpenAI (two), the two large Qwen models and five of the six small models (all but
+Phi-4-mini), which come from four providers and are grouped by size. On the news tasks, the families
+are the model lines of the providers (Anthropic, Gemini, J1, Jamba, Meta, OpenAI); on Natural
+Questions, Gemini and Nova (three models each), Meta, OpenAI and Qwen (two each). A model whose
+family has no other member has no family effect. On MMLU-Pro and Natural Questions the possible
+answers of every synthetic query (ten and twenty-six) are permuted at the end.
+
+**Class-specific abilities.** On a headline of the class *none*, for example, the ability
+`A[k,l]` is close to -11 for Mistral-7B and close to +5 for GPT-4-Turbo.
+
+**Invalid state.** Models with fewer than five invalid responses in the data have an invalid
+probability of zero, which leaves eleven, ten and twelve models with an invalid state on MMLU-Pro
+and the two news tasks and one model, Gemma-2-9B, on Natural Questions.
+
+**Cost pools.** A synthetic response draws its cost from the costs of the same model on the real
+queries of the same difficulty bin with the same outcome (correct, valid wrong, invalid). If this
+pool has fewer than five entries, it is replaced by the costs of the model with that outcome over
+all bins and, if the pool of the invalid outcome is still too small, by the costs of its wrong
+answers.
+
+**EM algorithm.** The likelihood of a query averages the model over the 81 grid points of the
+difficulty, over a 13-point Gauss-Hermite grid for the effect of each family (the families are
+conditionally independent given the difficulty) and over the |Y|-1 candidate distractors. The
+M-step re-estimates `(A, B)` and `tau_F` by weighted logistic fits, `omega_k` as the
+posterior-weighted frequency with which the wrong answer of model k falls on the distractor, and
+`U_l` as the posterior frequency of each wrong answer among the queries of class l. Twenty-five
+iterations are run; the log-likelihood is flat after about fifteen on every task (MMLU-Pro: from
+-49,696 to -45,219). Each `A[k,l]` is then adjusted by root finding so that the expected accuracy
+of model k on class l equals its observed accuracy. `tau_inv` is chosen on the grid
+{0, 0.5, ..., 3} to minimize the total variation distance between the real and the simulated
+distribution of the number of invalid responses per query. The generator has 165, 493, 503 and 136
+free parameters on the four tasks.
+
+**Difficulty of a real query.** The posterior mean is shrunk toward the center: on MMLU-Pro, the
+3.5% and 3.3% of the questions that every model solves or misses lie at the two ends of the range
+from -2.1 to 3.9, and on the headlines and on Natural Questions the 50% and 46% that are solved by
+all models lie at the easy end. Real queries are cut into five rank bins of equal size and the
+50,000 synthetic queries into five bins of 10,000. On the headlines and on Natural Questions, the
+accuracy of every model decreases from the first to the fifth bin; on MMLU-Pro and AG News it does
+so for all but three and six models, whose accuracy rises from one of the first three bins to the
+next (on MMLU-Pro it falls from 100% to 42% for GPT-5 and from 100% to 17% for Qwen3-4B).
+
+**Shape of the difficulty distribution.** On MMLU-Pro and Natural Questions, a fixed Student-t
+distribution with three to ten degrees of freedom or a normal distribution fits about as well as
+the learned one. On the news tasks, the learned distributions place more mass on the easy side and
+differ across the classes.
+
+**Further validation (figures in `figures/<ds>/validation/`).**
+* Pareto frontiers of the real and the synthetic data (former `tab:frontier`): `results/<ds>/validation/frontier_ratio_inv.csv`
+  (cost ratio synthetic / real by accuracy level) and `figures/<ds>/validation/frontier_overlay_inv.png`.
+* `ncorrect_histogram_inv.png`: share of queries on which a given number of models are correct,
+  real and synthetic (former `fig:gen-dependence`, top).
+* `pair_agreement_gap_inv.png`: for every pair of models, the gap (synthetic minus real) in the
+  rate at which the two give the same valid answer; only a few cells lie beyond 2.5 pp (former
+  `fig:gen-dependence`, bottom).
+* `hist_accuracy_gap_inv.png`, `heat_mean_acc_gap_by_d_inv.png`,
+  `heat_mean_fallback_gap_by_d_inv.png`: distribution of the accuracy gap over all ensembles and,
+  by team size and number of votes beyond a bare majority, the mean accuracy and fallback gaps
+  (former `fig:gen-gaps`). The polarization of the real responses shows in the fallback gaps; the
+  accuracy gaps are small in every class.
+
+### Full tables (formerly paper Appendix D.5)
+
+* Every certified run on each stream (target, agreement and its margin,
+  accuracy, total cost, explored queries, fallback rate, team size and threshold; former
+  `tab:alpha-structure`): `tables/alpha_structure_<ds>.tex`.
+* The comparison at matched cost with ThriftLLM and CaMVo for every target on the four streams
+  (former `tab:matched-all`): `tables/matched_cost_all.tex`.
+* All ThriftLLM and CaMVo runs: `results/<ds>/baselines_orders/`.
+
 ### Further data sets (notebook Section 13)
 
 `data/raw/further/` holds, for each further data set on which Section 3.2 of the paper examines the
@@ -212,9 +289,9 @@ them; they are derived from three public releases by `data/build_further.py`:
 | Files | Source | Models | License |
 |---|---|---|---|
 | `arcc`, `medqa`, `winogrande`, `bbh`, `math500` | LLMRouterBench release (above): splits `arcc/test`, `medqa/test`, `winogrande/valid`, `bbh/test`, `math500/test` | the same twenty small models (7-9B) | MIT |
-| `simpleqa`, `livecodebench` (Appendix D.4) | LLMRouterBench release: `simpleqa/test`, `livecodebench/test` | 14 and 38 | MIT |
+| `simpleqa`, `livecodebench` (Appendix A.2) | LLMRouterBench release: `simpleqa/test`, `livecodebench/test` | 14 and 38 | MIT |
 | `matharena2025`, `matharena2026` | MathArena (M. Balunović et al., *MathArena: Evaluating LLMs on Uncontaminated Math Competitions*, arXiv:2505.23281), data sets `MathArena/<competition>_outputs` on Hugging Face at the revisions pinned in the script: AIME, HMMT (February and November), BRUMO, SMT and CMIMC 2025; AIME and HMMT February 2026 | 21 and 31 | CC BY-NC-SA 4.0, which therefore applies to these two files |
-| `sprout_*` (Appendix D.4; **not in git**) | SPROUT (S. Somerstep et al., *CARROT: A Cost Aware Rate Optimal Router*, arXiv:2502.03261), `CARROT-LLM-Routing/SPROUT` on Hugging Face | 13 models of 2024 | none stated, so the files are not redistributed |
+| `sprout_*` (Appendix A.2; **not in git**) | SPROUT (S. Somerstep et al., *CARROT: A Cost Aware Rate Optimal Router*, arXiv:2502.03261), `CARROT-LLM-Routing/SPROUT` on Hugging Face | 13 models of 2024 | none stated, so the files are not redistributed |
 
 On MathArena, the first of the four runs of every model is used; a model is kept if it answered at
 least 90% of the problems of the group, and a problem if every kept model answered it. A model that
