@@ -19,8 +19,8 @@
     8924,
     9837
   ],
-  "C_all_bound": 0.1663417849999992,
-  "benchmark_total_cost": 869.1886274999915,
-  "mean_full_obs_cost": 0.016533384340024316,
-  "seconds": 882.0
+  "C_all_bound": 0.16918078499999917,
+  "benchmark_total_cost": 866.1901224999914,
+  "mean_full_obs_cost": 0.01667677964497441,
+  "seconds": 241.2
 }

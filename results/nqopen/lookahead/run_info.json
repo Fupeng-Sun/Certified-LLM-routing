@@ -2,7 +2,7 @@
   "dataset": "nqopen",
   "invalid_can_form_consensus": false,
   "num_pipelines": 131073,
-  "seconds_context": 1.8,
-  "seconds_total": 5.2,
-  "numba_threads": null
+  "seconds_context": 2.6,
+  "seconds_total": 7.2,
+  "numba_threads": 8
 }

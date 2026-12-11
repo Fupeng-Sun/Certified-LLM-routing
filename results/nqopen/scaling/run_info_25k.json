@@ -11,8 +11,8 @@
     2074,
     2428
   ],
-  "C_all_bound": 0.1663417849999992,
-  "benchmark_total_cost": 108.24597749999896,
-  "mean_full_obs_cost": 0.016548975668199312,
-  "seconds": 224.0
+  "C_all_bound": 0.16918078499999917,
+  "benchmark_total_cost": 108.17434249999896,
+  "mean_full_obs_cost": 0.01667816075479941,
+  "seconds": 40.3
 }
