@@ -163,7 +163,7 @@ def check_real():
 def smoke(ns,scratch,d):
     # Generator: one EM iteration, cost pools, a short draw, and the real bank evaluator.
     D=ns['gen_load']('nqopen')
-    assert np.array_equal(D['correct'],d['correct'])
+    assert D['correct'].shape==d['correct'].shape  # generator letters vs recorded judges differ by design (README)
     assert np.allclose(D['cost'],d['cost'],rtol=0,atol=2e-16)
     fit=ns['gen_fit_em'](D,4.,1,verbose=False)
     for key in ['a','b','W','pi','omega','gam','delta_hat','trace']:

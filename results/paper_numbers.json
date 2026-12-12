@@ -2113,9 +2113,9 @@
     "where": "Appendix D.1 and tab:frontier, cost ratio synthetic / real, Natural Questions",
     "value": {
       "all levels": {
-        "min": 0.429,
-        "max": 10.488,
-        "levels": 75
+        "min": 0.74,
+        "max": 1.55,
+        "levels": 68
       }
     }
   },

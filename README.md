@@ -180,7 +180,9 @@ the primary record of these runs, and the script starts from it.
 |---|---|---|
 | `helm_nq_openbook/preds/<model>.json`, `instances.json`, `run_spec_gpt4o.json`, `runs.txt` | the answers, token counts and prompts of nineteen models on the 1,000 questions of the open-book version of Natural Questions, from the public HELM Lite release (P. Liang et al., *Holistic Evaluation of Language Models*, TMLR 2023; runs of releases v1.6.0-v1.13.0, listed in `runs.txt`) | `freetext/download_helm.py` |
 | `small_judge_qwen3.5_9b.jsonl` | for every pair of distinct answers to a question, whether the small judge (Qwen3.5-9B, run locally through ollama, temperature 0) finds that they mean the same | `freetext/small_judge.py` |
-| `frontier_judge_claude-haiku-5-5_cli.jsonl`, `frontier_judge_claude-opus-5-5_cli.jsonl` | for every question and distinct answer, whether the frontier judge (Claude Haiku 5.5 and Claude Opus 5.5) finds that it means the same as the answer of GPT-4o and whether it is correct, with the token counts | `freetext/frontier_judge.py --cli` (Claude Code CLI) |
+| `agreement_judge_claude-haiku-5-5_cli.jsonl` | the judge of the agreement: for every question and distinct candidate answer, whether Claude Haiku 5.5 finds that it gives the same answer as GPT-4o; the judge sees the passage, the question and the answers, not the reference answers | `freetext/agreement_judge.py --cli 8` (Claude Code CLI) |
+| `frontier_judge_claude-opus-5-5_cli.jsonl` | the reference judge: for every question and distinct answer, whether Claude Opus 5.5 finds it correct (given the reference answers) and whether it means the same as the answer of GPT-4o; used only to report accuracy and to check the other judges | `freetext/frontier_judge.py --cli` (Claude Code CLI) |
+| `frontier_judge_claude-haiku-5-5_cli.jsonl` | an earlier run of Claude Haiku 5.5 with the prompt of `frontier_judge.py` (with reference answers); kept for the record, not used | `freetext/frontier_judge.py --cli` |
 | `nqopen_16models_long.csv.gz` | the sixteen models used in the paper (three of the nineteen, `DROP` in `build_labels.py`, are not used), with the answers coded by letters and the cost of every call | `freetext/build_labels.py` |
 
 Real Natural Questions votes use `freetext/judging.py`. Each ensemble groups only its members,
@@ -191,13 +193,17 @@ agreement with GPT-4o; Opus judges its correctness for evaluation. Neither decis
 from a global partition. Normalized-identical answers compare for free; each visited comparison
 of unequal, nonempty answers costs `$0.0000281`. Empty answers abstain.
 
-The generator requires transitive letters. `build_labels.py` therefore gives every Opus-correct
-answer the correct letter, groups the valid wrong answers separately with the small judge in
-fixed list-price order, and permutes the letters per question. This coding is a generator
-approximation only. Synthetic letters use equality as a transitive judge, and correctness and
-agreement on synthetic streams use equality with the correct and benchmark letters. Fidelity
-compares these synthetic outcomes with the real per-ensemble judgments. Real marginal correctness
-is exactly Opus correctness, including when two correct texts mean different things.
+The generator requires transitive letters. `build_labels.py` therefore gives the benchmark answer
+and every answer that the judge of the agreement finds to give the same answer the benchmark's
+letter, groups the remaining valid answers with the small judge in fixed list-price order, and
+permutes the letters per question. The correct letter is the benchmark's if Opus finds the
+benchmark answer correct, otherwise the letter with the most Opus-correct answers. The letters
+reproduce the agreement of every single model with GPT-4o exactly; an answer that is correct but
+gives a different answer than the correct letter counts as wrong (82.6% of the labels are correct
+against 86.3% of the answers by Opus). Synthetic letters use equality as a transitive judge in the
+vote and of the agreement. Generator fidelity (Section 4 of the notebook) compares the synthetic
+queries with the real letters; `python freetext/coding_effect.py` measures how far the letters differ
+from the votes with the recorded judges (`results/nqopen/validation/coding_effect.json`).
 
 The long CSV stores bare model costs. On NQ, the certified algorithm, ThriftLLM, CaMVo and simple
 procedures add the paid comparisons actually visited while grouping their called answers, stopping
@@ -209,13 +215,12 @@ CaMVo's subset search likewise minimizes model costs, and its reported cost incl
 judges. Its self-supervised updates need no agreement judge.
 
 Full observation pays all models, every unordered pair of candidate models with unequal valid
-answers, and the recorded batched Haiku charge `$0.00039` per explored question. Repeated pairs of
+answers, and one Haiku call per explored question at `$0.00031` (about 780 input and 470 output tokens). Repeated pairs of
 distinct text across different candidate-model pairs are charged separately; normalized-identical
 pairs are free. Haiku's price is per batched query, rather than a per-candidate price. Opus is used
 only to prepare/evaluate data, and no procedure observes its correctness decisions.
 `freetext/evaluate.py` evaluates the paper's sixteen-model pool with these real votes.
 
-Saved NQ results produced with the old partition/charges are stale until the NQ stages are rerun.
 Other tasks and their conventions are unchanged. Rebuild the notebook after editing stages with
 `python build/build_notebook.py`. An offline smoke/regression check is
 `python -m freetext.test_judging`; it does not call a model or run long experiments.
