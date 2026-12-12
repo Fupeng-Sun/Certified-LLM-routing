@@ -5,7 +5,9 @@ Code that reproduces the figures, tables and numbers of the numerical parts of
 > F. Sun, Z. Liu, W. Wiesemann. *Strength in Numbers? Cost-Optimal LLM Ensembles under Correlated
 > Errors.*
 
-The experiments are organized in `LLM_ensemble_paper.ipynb` in the order of the paper. The NQ vote and cost helpers are in `freetext/judging.py`.
+The experiments are organized in `LLM_ensemble_paper.ipynb` in the order of the paper. The folder `lean/` contains a Lean 4 formalization of the proofs of the paper (no `sorry`; its
+`README.md` describes the build and the axiom audit, and `Coverage.md` maps every result to its
+Lean statement). The NQ vote and cost helpers are in `freetext/judging.py`.
 
 | Notebook section | Paper | Main outputs |
 |---|---|---|
